@@ -1,0 +1,27 @@
+ body {
+            font-family: 'Poppins', sans-serif;
+            
+            /* --- UPDATED BRIGHTER BACKGROUND START --- */
+            /* Base color: Thoda sa off-white/blue tint */
+            background-color: #f0f6ff;
+            
+            /* Ab opacity ko 0.08 se badhakar 0.25 (25%) kar diya hai aur 3 colors mix kiye hain */
+            background-image: 
+                /* Top Left - Blue */
+                radial-gradient(circle at 10% 20%, rgba(0, 136, 255, 0.25) 0%, transparent 40%),
+                
+                /* Bottom Right - Cyan/Blue Mix */
+                radial-gradient(circle at 90% 80%, rgba(0, 180, 255, 0.25) 0%, transparent 40%),
+                
+                /* Center/Top-Right - Soft Purple hint for uniqueness (Theme ke sath match karega) */
+                radial-gradient(circle at 70% 10%, rgba(100, 100, 255, 0.15) 0%, transparent 40%);
+                
+            background-attachment: fixed; /* Background fix rahega */
+            background-size: 100% 100%; /* Poora cover karega */
+            /* --- UPDATED BRIGHTER BACKGROUND END --- */
+
+            color: #333;
+            overflow-x: hidden;
+            font-size: 16px;
+            line-height: 1.6;
+        }

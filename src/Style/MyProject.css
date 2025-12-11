@@ -1,0 +1,281 @@
+/* Reset & Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+}
+
+.main-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 20px;
+}
+
+/* Header Styles */
+.header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.header h1 {
+    font-size: 2.8rem;
+    color: #222;
+    font-weight: 700;
+    opacity: 0;
+    transform: translateY(-30px);
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.header.visible h1 {
+    animation: fadeInDown 0.7s ease-out 0.1s forwards;
+}
+
+/* --- GRID SECTION --- */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    justify-content: center;
+    margin-bottom: 100px;
+}
+
+.project-card {
+    background-color: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    /* Smooth Transition Enable ki hai */
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+
+    /* Animation ke liye shuruwat me margin niche rakha hai */
+    margin-top: 40px;
+
+    /* Border transparent taki hover pe layout na hile */
+    border: 2px solid transparent;
+}
+
+/* Updated Animation: Transform use nahi karega, taaki Hover smooth rahe */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        margin-top: 40px;
+    }
+
+    to {
+        opacity: 1;
+        margin-top: 0;
+    }
+}
+
+.project-card.visible {
+    animation: slideInUp 0.7s ease-out forwards;
+}
+
+/* Stagger delays */
+.projects-grid>div:nth-child(1).visible {
+    animation-delay: 0.1s;
+}
+
+.projects-grid>div:nth-child(2).visible {
+    animation-delay: 0.2s;
+}
+
+.projects-grid>div:nth-child(3).visible {
+    animation-delay: 0.3s;
+}
+
+.projects-grid>div:nth-child(4).visible {
+    animation-delay: 0.4s;
+}
+
+.projects-grid>div:nth-child(5).visible {
+    animation-delay: 0.5s;
+}
+
+.projects-grid>div:nth-child(6).visible {
+    animation-delay: 0.6s;
+}
+
+/* --- SMOOTH HOVER EFFECT --- */
+.project-card:hover {
+    /* Ab bina !important ke smooth chalega */
+    transform: translateY(-12px);
+
+    /* Deep Blue Shadow */
+    box-shadow: 0 20px 40px rgba(0, 136, 255, 0.2);
+
+    /* Border Color */
+    border-color: #0088ff;
+}
+
+.card-image-container {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    position: relative;
+}
+
+.project-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.card-content {
+    padding: 30px;
+    text-align: center;
+    background-color: #fff;
+    flex-grow: 1;
+}
+
+.category {
+    color: #0088ff;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+}
+
+.project-title {
+    font-size: 18px;
+    font-weight: 500;
+    color: #333;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* --- FEATURE SECTION --- */
+.features-container {
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+}
+
+.feature-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    opacity: 0;
+    /* Feature row me transform animation theek hai kyunki ispe hover effect nahi hai */
+    transform: translateY(50px);
+}
+
+.feature-row.visible {
+    /* Iske liye purana slideInUp animation (transform wala) alag define krna padega ya inline use karein */
+    animation: fadeInUpTransform 0.8s ease-out forwards;
+}
+
+/* Feature Row ke liye alag animation taki wo smooth rahe */
+@keyframes fadeInUpTransform {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.feature-row:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.feature-image-wrapper {
+    flex: 1;
+    max-width: 50%;
+}
+
+.feature-image {
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    display: block;
+}
+
+.feature-content {
+    flex: 1;
+    max-width: 50%;
+}
+
+.feature-title {
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #222;
+    margin-bottom: 20px;
+}
+
+.feature-desc {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #555;
+    text-align: justify;
+}
+
+.brand-highlight {
+    color: #0088ff;
+    font-weight: 700;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 900px) {
+
+    .feature-row,
+    .feature-row:nth-child(even) {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .feature-image-wrapper,
+    .feature-content {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .feature-image {
+        margin: 0 auto;
+    }
+
+    /* Mobile Text Left Align Fix */
+    .feature-title {
+        text-align: left;
+        font-size: 2rem;
+    }
+
+    .feature-desc {
+        text-align: left;
+    }
+}
+
+@media (max-width: 600px) {
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header h1 {
+        font-size: 2rem;
+    }
+}

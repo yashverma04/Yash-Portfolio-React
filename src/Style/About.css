@@ -1,0 +1,279 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* RESET */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* MAIN CONTAINER */
+.About {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  padding: 40px 20px;
+}
+
+/* WRAPPER */
+.about-wrapper {
+  max-width: 1200px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr; 
+  gap: 60px;
+  align-items: center;
+}
+
+/* LEFT SIDE: TEXT */
+.text-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  opacity: 0;
+  transform: translateX(-50px);
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.text-section.visible {
+  animation: slideInLeft 0.8s ease-out 0.2s forwards;
+}
+
+/* Stagger animations for child elements */
+.greeting {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.text-section.visible .greeting {
+  animation: fadeInUp 0.6s ease-out 0.3s forwards;
+}
+
+.profession {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.text-section.visible .profession {
+  animation: fadeInUp 0.6s ease-out 0.5s forwards;
+}
+
+.description {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.text-section.visible .description {
+  animation: fadeInUp 0.6s ease-out 0.7s forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Greeting styling fix */
+.greeting {
+  font-size: 3rem;
+  font-weight: 600;
+  color: #2d2d2d;
+  display: flex;
+  align-items: center; /* Vertical center alignment */
+  gap: 15px;
+  line-height: 1.2;
+}
+
+.hand-icon {
+  animation: wave 2.5s infinite;
+  display: inline-block;
+  transform-origin: 70% 70%;
+  min-width: 50px; /* Icon ko shrink hone se rokega */
+}
+
+@keyframes wave {
+  0% { transform: rotate(0deg); }
+  10% { transform: rotate(14deg); }
+  20% { transform: rotate(-8deg); }
+  30% { transform: rotate(14deg); }
+  40% { transform: rotate(-4deg); }
+  50% { transform: rotate(10deg); }
+  60% { transform: rotate(0deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.profession {
+  font-size: 2.2rem;
+  font-weight: 500;
+  color: #333;
+}
+
+.highlight-blue {
+  color: #007bff;
+  font-weight: 700;
+}
+
+.description {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #444;
+  text-align: justify;
+}
+
+.description p {
+  margin-bottom: 20px;
+}
+
+.resume-btn {
+  margin-top: 10px;
+  padding: 12px 28px;
+  background-color: #007bff;
+  color: white;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  width: fit-content;
+  transition: background 0.3s;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.text-section.visible .resume-btn {
+  animation: fadeInUp 0.6s ease-out 0.9s forwards;
+}
+
+.resume-btn:hover {
+  background-color: #0062cc;
+}
+
+/* RIGHT SIDE: IMAGE */
+.image-section {
+  display: flex;
+  justify-content: flex-end;
+  position: relative;
+  opacity: 0;
+  transform: translateX(50px);
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.image-section.visible {
+  animation: slideInRight 0.8s ease-out 0.4s forwards;
+}
+
+.profile-img {
+  width: 350px;
+  height: 450px;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 4px solid #007bff; 
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1); 
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+
+
+/* =========================================
+   MOBILE RESPONSIVE UPDATES
+   ========================================= */
+@media (max-width: 968px) {
+  
+  .about-wrapper {
+    grid-template-columns: 1fr; /* Single column layout */
+    text-align: center; /* Sab kuch center aligned */
+    gap: 30px;
+  }
+
+  /* 1. IMAGE TOP PAR LANE KE LIYE */
+  .image-section {
+    order: -1; /* -1 means sabse pehle dikhega */
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+  
+  .text-section {
+    align-items: center; /* Items ko center karo */
+  }
+
+  /* Image Size Adjustment for Mobile */
+  .profile-img {
+    width: 280px;
+    height: 350px;
+  }
+
+  /* 2. & 3. FONT SIZE & ALIGNMENT FIX */
+  
+  /* Greeting Font Size: 3rem se ghatakar 1.8rem kar diya */
+  .greeting {
+    font-size: 1.8rem; 
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .hand-icon {
+    font-size: 1.8rem;
+    min-width: auto;
+  }
+
+  /* Profession Font Size: 2.2rem se ghatakar 1.4rem kar diya */
+  .profession {
+    font-size: 1.4rem; 
+    margin-top: -10px;
+  }
+
+  /* Description Text Size: 1rem se ghatakar 0.9rem kar diya */
+  .description {
+    text-align: center;
+    font-size: 0.9rem;
+    padding: 0 10px;
+  }
+  
+  /* --- RESUME BUTTON FIX FOR MOBILE --- */
+  .resume-btn {
+    width: 100%;
+    justify-content: center;
+    max-width: 250px;
+    
+    /* Yaha font size aur padding choti ki hai */
+    font-size: 0.85rem;  /* PC par 0.95rem tha, Mobile par chota kiya */
+    padding: 10px 20px;  /* Button ka box size bhi thoda compact kiya */
+  }
+}

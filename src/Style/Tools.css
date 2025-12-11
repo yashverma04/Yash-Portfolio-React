@@ -1,0 +1,152 @@
+/* Container Layout */
+.tools-section {
+    min-height: 100vh;
+    background-color: rgba(255, 255, 255, 0.4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 80px 40px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Title Styling */
+.tools-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #000;
+    margin-bottom: 3rem;
+    letter-spacing: -0.025em;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(-30px);
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tools-title.visible {
+    animation: fadeInDown 0.7s ease-out 0.1s forwards;
+}
+
+/* Grid Layout (Responsive) */
+.tools-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    /* Mobile: 1 column */
+    gap: 2rem;
+    width: 100%;
+    max-width: 1200px;
+}
+
+/* Tablet Breakpoint */
+@media (min-width: 640px) {
+    .tools-grid {
+        grid-template-columns: repeat(2, 1fr);
+        /* Tablet: 2 columns */
+    }
+}
+
+/* Desktop Breakpoint */
+@media (min-width: 1024px) {
+    .tools-grid {
+        grid-template-columns: repeat(4, 1fr);
+        /* Desktop: 4 columns */
+    }
+}
+
+/* Card Styling */
+.tool-card {
+    background-color: rgba(255, 255, 255, 0.9);
+    /* Card thoda solid rakha */
+    border-radius: 20px;
+    padding: 40px 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    opacity: 0;
+    transform: scale(0.9) translateY(30px);
+}
+
+
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.tool-card.visible {
+    animation: zoomIn 0.6s ease-out forwards;
+}
+
+/* Stagger animations for tool cards */
+.tools-grid>div:nth-child(1) .tool-card.visible {
+    animation: zoomIn 0.6s ease-out 0.2s forwards;
+}
+
+.tools-grid>div:nth-child(2) .tool-card.visible {
+    animation: zoomIn 0.6s ease-out 0.35s forwards;
+}
+
+.tools-grid>div:nth-child(3) .tool-card.visible {
+    animation: zoomIn 0.6s ease-out 0.5s forwards;
+}
+
+.tools-grid>div:nth-child(4) .tool-card.visible {
+    animation: zoomIn 0.6s ease-out 0.65s forwards;
+}
+
+
+
+/* Hover Effects - Only for Card */
+.tool-card:hover {
+    box-shadow: 0 8px 30px rgba(151, 151, 151, 0.486);
+    transform: translateY(-8px);
+    /* Moves card up */
+
+}
+
+/* Icon wrapper - No transition or hover effect anymore */
+.tool-icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+/* Image Styling */
+.tool-icon {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    margin-bottom: 20px;
+}
+
+/* Text Styling */
+.tool-name {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #000;
+    letter-spacing: 0.025em;
+    margin: 0;
+}

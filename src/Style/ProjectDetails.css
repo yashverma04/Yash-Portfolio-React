@@ -1,0 +1,356 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* =========================================
+   GLOBAL & RESET
+   ========================================= */
+html {
+  scroll-behavior: smooth;
+}
+
+.container-custom {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Back Button */
+.back-btn-wrapper {
+  padding-top: 40px;
+  padding-bottom: 20px;
+}
+
+.btn-back {
+  background: #0088ff;
+  color: #fff;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.btn-back:hover {
+  transform: translateX(-5px);
+}
+
+/* =========================================
+   PROJECT INFO SECTION (Top Part)
+   ========================================= */
+.overview-section {
+  padding: 40px 0 60px;
+}
+
+.project-header-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 60px;
+  justify-content: space-between;
+}
+
+.project-info-left {
+  flex: 2;
+  min-width: 300px;
+}
+
+.section-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1a1a1a;
+  position: relative;
+  display: inline-block;
+}
+
+/* Blue Underline Style */
+.section-title::after {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 5px;
+  background-color: #0088ff;
+  margin-top: 8px;
+  border-radius: 4px;
+}
+
+.project-desc {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+/* Features List */
+.features-block h3 {
+  color: #333;
+  font-size: 18px;
+  font-weight: 700;
+  margin-top: 30px;
+  margin-bottom: 15px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0px;
+  list-style: none;
+  padding: 0;
+}
+
+.feature-item {
+  padding: 4px 15px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: #444;
+}
+
+.check-icon {
+  color: #0088ff;
+  margin-right: 10px;
+  font-weight: bold;
+}
+
+/* Right Side Cards */
+.project-info-right {
+  flex: 1;
+  min-width: 250px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.info-card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  border-left: 5px solid #0088ff;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.info-label {
+  font-size: 12px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+  margin-bottom: 5px;
+  display: block;
+}
+
+.info-value {
+  font-size: 18px;
+  font-weight: 600;
+  color: #222;
+  margin: 0;
+}
+
+/* =========================================
+   DESIGN SYSTEM SECTION (Typography & Colors)
+   ========================================= */
+.design-system-section {
+  padding: 40px 0 100px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.ds-layout {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 80px;
+  margin-top: 40px;
+}
+
+/* LEFT: Typography Side */
+.ds-left {
+  flex: 1;
+}
+
+.typo-label {
+  font-size: 18px;
+  color: #666;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+/* Heading Visuals */
+.ds-h1 {
+  font-size: 48px;
+  font-weight: 700;
+  color: #222;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.ds-h3 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #222;
+  margin: 10px 0 20px 0;
+}
+
+.ds-body {
+  font-size: 16px;
+  color: #555;
+  line-height: 1.6;
+  max-width: 400px;
+}
+
+/* RIGHT: Color Palette Side */
+.ds-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 10px;
+}
+
+.color-section-title {
+  font-size: 20px;
+  color: #555;
+  margin-bottom: 30px;
+  font-weight: 600;
+  align-self: center;
+}
+
+.color-row {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  width: 100%;
+}
+
+.color-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.color-circle {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease;
+}
+
+.color-item:hover .color-circle {
+  transform: translateY(-5px);
+}
+
+.color-hex {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  font-family: monospace;
+}
+
+/* =========================================
+   VISUAL SHOWCASE SECTION (NEW MERGED PART)
+   ========================================= */
+
+/* Section Background (Light Blue Gradient) */
+.visual-showcase-section {
+  background: linear-gradient(to bottom, #e0f2fe, #f0f9ff);
+  padding: 60px 20px;
+  text-align: center;
+  margin-top: 60px; /* Space from Design System */
+}
+
+/* Title Styling specifically for Visual Showcase */
+.visual-title-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; 
+  margin-bottom: 40px;
+}
+
+.visual-showcase-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: #3b82f6; /* Blue background box */
+  padding: 5px 15px;
+  display: inline-block;
+  position: relative;
+  margin: 0;
+  border-radius: 2px;
+}
+
+/* Dashboard Text Styling */
+.dashboard-heading {
+  font-size: 24px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 20px;
+  margin-top: 40px;
+  text-align: center;
+}
+
+/* Image Container */
+.image-wrapper {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+/* The Dashboard Image */
+.dashboard-img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15); /* 3D Shadow */
+  display: block;
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+   ========================================= */
+@media (max-width: 768px) {
+  .project-header-layout,
+  .ds-layout {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .color-row {
+    flex-wrap: wrap;
+  }
+
+  .ds-h1 {
+    font-size: 36px;
+  }
+}
+
+/* Purana code hata kar ye naya code paste karein */
+
+.mobile-img {
+  width: 100%;             /* 30% ki jagah 100% karein taaki wo parent ke hisab se adjust ho */
+  max-width: 300px;        /* Size limit */
+  height: auto;            /* Aspect ratio maintain karega */
+  border-radius: 12px;     /* Thoda smooth roundness */
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15); /* Behtar shadow */
+  object-fit: contain;     /* Image ko katne se bachayega */
+  display: block;          /* Extra gap hatane ke liye */
+}
+
+.mobile-gallery-row {
+  display: flex;
+  justify-content: center;
+  gap: 30px;               /* Beech ka gap */
+  flex-wrap: wrap;
+  align-items: flex-start; /* Top se align karein */
+}
+
+/* Responsive fix for very small screens */
+@media (max-width: 600px) {
+  .mobile-img {
+    width: 45%; /* On mobile screens, show 2 per row or adjust as needed */
+  }
+}
