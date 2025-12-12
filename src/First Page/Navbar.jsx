@@ -1,23 +1,35 @@
 import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
-// 1. Image import is correct
+import { useLocation, Link } from 'react-router-dom'; 
 import imglogo from '../assets/Logo Yash.png'; 
 import '../Style/Navbar.css';
 
-// 🎯 FIX 1: Use the standard default export structure
 const Navbar = () => { 
   const [isOpen, setIsOpen] = useState(false);
+  const location = useLocation(); 
 
   const toggleMenu = () => {
     setIsOpen(!isOpen);
   };
 
-  const navLinks = [
-    { name: 'About', href: '#about' },
-    { name: 'Tools', href: '#tools' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Contact', href: '#contact' },
-  ];
+  // ✅ Scroll to Top Function
+  const handleScrollToTop = () => {
+    window.scrollTo(0, 0); // Yeh page ko turant upar bhej dega
+    setIsOpen(false); // Mobile menu bhi band kar dega
+  };
+
+  const isHomePage = location.pathname === '/';
+
+  const navLinks = isHomePage 
+    ? [
+        { name: 'About', href: '#about', type: 'scroll' },
+        { name: 'Tools', href: '#tools', type: 'scroll' },
+        { name: 'Projects', href: '#projects', type: 'scroll' },
+        { name: 'Contact', href: '#contact', type: 'scroll' },
+      ]
+    : [
+        { name: 'Home', href: '/', type: 'route' } 
+      ];
 
   return (
     <>
@@ -25,22 +37,33 @@ const Navbar = () => {
         <div className="container">
           <div className="nav-content">
 
-            {/* Logo - Updated to Image */}
-            {/* 🎯 FIX 2: Removed the duplicate/nested <a> tag */}
-            <a href="#" className="logo"> 
+            {/* Logo Click karne par bhi top par jaana chahiye */}
+            <Link to="/" className="logo" onClick={handleScrollToTop}> 
               <img
                 src={imglogo}
                 alt="Brand Logo"
                 className="logo-image"
               />
-            </a>
+            </Link>
 
             {/* Desktop Menu */}
             <div className="desktop-menu">
               {navLinks.map((link) => (
-                <a key={link.name} href={link.href} className="nav-link">
-                  {link.name}
-                </a>
+                link.type === 'route' ? (
+                  // ✅ FIX 1: Desktop Menu me onClick add kiya
+                  <Link 
+                    key={link.name} 
+                    to={link.href} 
+                    className="nav-link"
+                    onClick={() => window.scrollTo(0, 0)} // Click karte hi top par
+                  >
+                    {link.name}
+                  </Link>
+                ) : (
+                  <a key={link.name} href={link.href} className="nav-link">
+                    {link.name}
+                  </a>
+                )
               ))}
             </div>
 
@@ -54,14 +77,26 @@ const Navbar = () => {
         {/* Mobile Dropdown */}
         <div className={`mobile-menu ${isOpen ? 'open' : ''}`}>
           {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className="mobile-link"
-              onClick={() => setIsOpen(false)}
-            >
-              {link.name}
-            </a>
+            link.type === 'route' ? (
+              // ✅ FIX 2: Mobile Menu me bhi function call kiya
+              <Link
+                key={link.name}
+                to={link.href}
+                className="mobile-link"
+                onClick={handleScrollToTop} 
+              >
+                {link.name}
+              </Link>
+            ) : (
+              <a
+                key={link.name}
+                href={link.href}
+                className="mobile-link"
+                onClick={() => setIsOpen(false)}
+              >
+                {link.name}
+              </a>
+            )
           ))}
         </div>
       </nav>
@@ -69,5 +104,4 @@ const Navbar = () => {
   );
 };
 
-// 🎯 FIX 1: Export the component
 export default Navbar;
