@@ -1,7 +1,7 @@
 import React from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import '../style/projectdetails.css';
+import "../Style/ProjectDetails.css";  // ✅ Folder 'Style' aur File 'ProjectDetails.css'
 import myButtonImage from '../assets/back.png';
 
 // --- IMPORTS ---
