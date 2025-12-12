@@ -1,11 +1,10 @@
-import React from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import "../Style/ProjectDetails.css";  // ✅ Folder 'Style' aur File 'ProjectDetails.css'
-import myButtonImage from '../assets/back.png';
+import "../Style/ProjectDetails.css";
+import myButtonImage from '../assets/back.png'; 
 
 // --- IMPORTS ---
-// (Apke existing imports yahan same rahenge)
 import p1Dashboard from '../assets/Mycable Tv landing Page/Screen 1.png';
 import p1Mob1 from '../assets/Mycable Tv landing Page/Mobile view 2.png';
 import p1Mob2 from '../assets/Mycable Tv landing Page/Mobile view.png';
@@ -19,8 +18,8 @@ import p2Mob3 from '../assets/Smart Bot Ai Deshboad and Mobile/Mobile 3.png';
 import p3Dashboard from '../assets/Daily Travel/Daily Travel Desktop.png';
 import p4Dashboard from '../assets/FDDI/FDDI Desktop.png';
 
+// --- DATA ---
 const projectsData = [
-  // ... Apka data same rahega ...
   {
     id: 1,
     title: "My Cable TV",
@@ -92,51 +91,53 @@ const projectsData = [
 const ProjectDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const project = projectsData.find((p) => p.id === parseInt(id));
 
-  // ✅ OPTIMIZED VARIANTS (Parent controls Children)
-  
-  // Container ke liye: Yeh khud animate nahi hoga, bas children ko stagger karega
+  // ✅ STATE TO CONTROL ANIMATION TIMING
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  // ✅ SCROLL TO TOP & DELAYED ANIMATION START
+  useEffect(() => {
+    setIsLoaded(false);
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "instant",
+    });
+
+    const timer = setTimeout(() => {
+      setIsLoaded(true);
+    }, 100);
+
+    return () => clearTimeout(timer);
+  }, [pathname]);
+
+  // --- VARIANTS ---
   const staggerContainer = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: {
-        staggerChildren: 0.3, // Har child 0.3s ke baad aayega (Smooth flow)
-        delayChildren: 0.2
-      }
+      transition: { staggerChildren: 0.3, delayChildren: 0.2 }
     }
   };
 
-  // Single Item Animation (Features / Colors ke liye)
   const itemVariant = {
     hidden: { opacity: 0, y: 30 },
-    visible: { 
-      opacity: 1, 
-      y: 0, 
-      transition: { duration: 0.8, ease: "easeOut" } // Smooth slow rise
-    }
+    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } }
   };
 
-  // Section Fade Up (Blocks ke liye)
   const sectionVariant = {
     hidden: { opacity: 0, y: 50 },
-    visible: { 
-      opacity: 1, 
-      y: 0, 
-      transition: { duration: 1.0, ease: "easeOut" } 
-    }
+    visible: { opacity: 1, y: 0, transition: { duration: 1.0, ease: "easeOut" } }
   };
 
   const imageAnim = {
     hidden: { opacity: 0, scale: 0.96 },
-    visible: { 
-      opacity: 1, 
-      scale: 1, 
-      transition: { duration: 1.2, ease: "easeInOut" } 
-    }
+    visible: { opacity: 1, scale: 1, transition: { duration: 1.2, ease: "easeInOut" } }
   };
 
+  // ✅ Back Button sirf yahan rahega (Jab details nahi hain)
   if (!project) {
     return (
       <div style={{ textAlign: 'center', padding: '100px 20px' }}>
@@ -146,12 +147,13 @@ const ProjectDetails = () => {
           alt="Go Back"
           onClick={() => navigate('/')}
           className="btn-back-img"
-          style={{ cursor: 'pointer', width: '150px' }}
+          style={{ cursor: 'pointer', width: '150px', marginTop: '20px' }}
         />
       </div>
     );
   }
 
+  // ✅ Yahan se Back Button hata diya gaya hai
   return (
     <div className="project-details-page">
       
@@ -159,8 +161,8 @@ const ProjectDetails = () => {
       <motion.div 
         className="overview-section"
         initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.1 }} // Amount kam kiya taki jaldi load ho
+        whileInView={isLoaded ? "visible" : undefined} 
+        viewport={{ once: true, amount: 0.1 }}
         variants={sectionVariant}
       >
         <div className="container-custom">
@@ -170,21 +172,20 @@ const ProjectDetails = () => {
               <p className="project-desc">{project.description}</p>
               <p className="project-desc">{project.subDescription}</p>
               
-              {/* Features Block with Staggered Children */}
               <div className="features-block">
                 <h3>Key Features:</h3>
                 <motion.ul 
                   className="feature-grid"
-                  variants={staggerContainer} // Parent trigger karega
+                  variants={staggerContainer}
                   initial="hidden"
-                  whileInView="visible"
+                  whileInView={isLoaded ? "visible" : undefined}
                   viewport={{ once: true, amount: 0.2 }}
                 >
                   {project.features.map((feature, index) => (
                     <motion.li 
                       key={index} 
                       className="feature-item"
-                      variants={itemVariant} // Child bas apne instructions follow karega
+                      variants={itemVariant}
                     >
                       <span className="check-icon">✔</span> {feature}
                     </motion.li>
@@ -201,11 +202,11 @@ const ProjectDetails = () => {
                 <span className="info-label">Role</span>
                 <h4 className="info-value">{project.role}</h4>
               </div>
-              <div className="info-card">
+              <div className="info-card" style={{marginTop: '20px'}}>
                 <span className="info-label">Tools Used</span>
                 <h4 className="info-value">{project.tools}</h4>
               </div>
-              <div className="info-card">
+              <div className="info-card" style={{marginTop: '20px'}}>
                 <span className="info-label">Timeline</span>
                 <h4 className="info-value">{project.timeline}</h4>
               </div>
@@ -219,7 +220,7 @@ const ProjectDetails = () => {
         <motion.div 
           className="design-system-section"
           initial="hidden"
-          whileInView="visible"
+          whileInView={isLoaded ? "visible" : undefined}
           viewport={{ once: true, amount: 0.1 }}
           variants={sectionVariant}
         >
@@ -239,12 +240,11 @@ const ProjectDetails = () => {
               
               <div className="ds-right">
                 <h4 className="color-section-title">Color Palette</h4>
-                {/* Color Row Staggered */}
                 <motion.div 
                   className="color-row"
                   variants={staggerContainer}
                   initial="hidden"
-                  whileInView="visible"
+                  whileInView={isLoaded ? "visible" : undefined}
                   viewport={{ once: true }}
                 >
                   {project.designSystem.colors.map((color, index) => (
@@ -270,7 +270,7 @@ const ProjectDetails = () => {
           <motion.div 
             className="title-wrapper"
             initial="hidden"
-            whileInView="visible"
+            whileInView={isLoaded ? "visible" : undefined}
             viewport={{ once: true }}
             variants={sectionVariant}
           >
@@ -285,10 +285,9 @@ const ProjectDetails = () => {
             <motion.div 
               className="dashboard-container"
               initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.1 }} // Thoda sa dikhte hi load ho
+              whileInView={isLoaded ? "visible" : undefined}
+              viewport={{ once: true, amount: 0.1 }}
               variants={imageAnim}
-              // Add will-change to optimize GPU usage
               style={{ willChange: "opacity, transform" }} 
             >
               <h3 className="dashboard-heading">Dashboard View</h3>
@@ -297,7 +296,7 @@ const ProjectDetails = () => {
                   src={project.dashboardImage}
                   alt="Dashboard View"
                   className="dashboard-img"
-                  loading="lazy" // Lazy loading added
+                  loading="lazy"
                 />
               </div>
             </motion.div>
@@ -309,7 +308,7 @@ const ProjectDetails = () => {
               <motion.h3 
                 className="dashboard-heading"
                 initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
+                whileInView={isLoaded ? { opacity: 1 } : undefined}
                 viewport={{ once: true }}
                 transition={{ duration: 1.0 }}
               >
@@ -318,9 +317,9 @@ const ProjectDetails = () => {
               
               <motion.div 
                 className="mobile-gallery-row"
-                variants={staggerContainer} // Parent trigger
+                variants={staggerContainer}
                 initial="hidden"
-                whileInView="visible"
+                whileInView={isLoaded ? "visible" : undefined}
                 viewport={{ once: true, amount: 0.1 }}
               >
                 {project.mobileImage1 && (
