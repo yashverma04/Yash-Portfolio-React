@@ -3,7 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
 // Existing imports
 import Navbar from './First Page/Navbar';
-import About from './First Page/about';
+import About from "./First Page/About";
 import Tools from './First Page/Tools';
 import MyProject from './First Page/MyProject';
 import Footer from './First Page/Footer';
