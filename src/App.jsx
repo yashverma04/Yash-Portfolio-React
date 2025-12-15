@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom'; // 1. useLocation add kiya
 
 // Existing imports
 import Navbar from './First Page/Navbar';
@@ -8,6 +8,18 @@ import Tools from './First Page/Tools';
 import MyProject from './First Page/MyProject';
 import Footer from './First Page/Footer';
 import ProjectDetails from './First Page/ProjectDetails'; 
+
+// 2. Ek Naya Component banaya jo URL check karega
+const FooterWrapper = () => {
+  const location = useLocation(); // Current URL pata karega
+  
+  // Check karega ki kya URL me '/project-details' included hai?
+  // Agar haan, to isProjectPage = true hoga
+  const isProjectPage = location.pathname.includes('/project-details');
+
+  // Footer ko prop pass kar diya
+  return <Footer isProjectView={isProjectPage} />;
+};
 
 function App() {
   return (
@@ -38,7 +50,10 @@ function App() {
           <Route path="/project-details/:id" element={<ProjectDetails />} />
         </Routes>
 
-        <Footer />
+        {/* 3. Yaha Direct Footer ki jagah FooterWrapper lagaya */}
+        {/* Kyunki ye Router ke andar hai, isliye ye URL detect kar payega */}
+        <FooterWrapper />
+        
       </div>
     </Router>
   )

@@ -77,6 +77,16 @@ html {
   border-radius: 4px;
 }
 
+/* BOLD HEADING STYLE */
+.intro-heading {
+  font-size: 22px;       /* Size increase kiya */
+  font-weight: 700;      /* Bold kiya */
+  color: #1a1a1a;        /* Dark color */
+  margin-bottom: 15px;   /* Niche wale text se thoda gap */
+  line-height: 1.4;
+  margin-top: 20px;      /* Title se thoda gap */
+}
+
 .project-desc {
   font-size: 16px;
   line-height: 1.8;
@@ -201,13 +211,16 @@ html {
   max-width: 400px;
 }
 
-/* RIGHT: Color Palette Side */
+/* =========================================
+   RIGHT: Color Palette Side (UPDATED - CENTER FIX)
+   ========================================= */
 .ds-right {
   flex: 1;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   padding-top: 10px;
+  width: 100%;
 }
 
 .color-section-title {
@@ -215,13 +228,15 @@ html {
   color: #555;
   margin-bottom: 30px;
   font-weight: 600;
-  align-self: center;
+  text-align: center;
 }
 
+/* UPDATED: Flexbox for Centering Items */
 .color-row {
-  display: flex;
-  gap: 30px;
-  justify-content: center;
+  display: flex;             /* Changed from Grid to Flex */
+  flex-wrap: wrap;           /* Allows wrapping if many colors */
+  justify-content: center;   /* Centers items perfectly */
+  gap: 25px;
   width: 100%;
 }
 
@@ -233,11 +248,12 @@ html {
 }
 
 .color-circle {
-  width: 70px;
-  height: 70px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
   transition: transform 0.3s ease;
+  border: 1px solid rgba(0,0,0,0.05);
 }
 
 .color-item:hover .color-circle {
@@ -245,25 +261,23 @@ html {
 }
 
 .color-hex {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   color: #333;
   font-family: monospace;
 }
 
 /* =========================================
-   VISUAL SHOWCASE SECTION (NEW MERGED PART)
+   VISUAL SHOWCASE SECTION
    ========================================= */
 
-/* Section Background (Light Blue Gradient) */
 .visual-showcase-section {
   background: linear-gradient(to bottom, #e0f2fe, #f0f9ff);
   padding: 60px 20px;
   text-align: center;
-  margin-top: 60px; /* Space from Design System */
+  margin-top: 60px;
 }
 
-/* Title Styling specifically for Visual Showcase */
 .visual-title-wrapper {
   display: flex;
   flex-direction: column;
@@ -275,7 +289,7 @@ html {
   font-size: 32px;
   font-weight: 700;
   color: #ffffff;
-  background-color: #3b82f6; /* Blue background box */
+  background-color: #3b82f6;
   padding: 5px 15px;
   display: inline-block;
   position: relative;
@@ -283,7 +297,6 @@ html {
   border-radius: 2px;
 }
 
-/* Dashboard Text Styling */
 .dashboard-heading {
   font-size: 24px;
   font-weight: 600;
@@ -293,24 +306,40 @@ html {
   text-align: center;
 }
 
-/* Image Container */
 .image-wrapper {
   display: flex;
   justify-content: center;
   width: 100%;
 }
 
-/* The Dashboard Image */
 .dashboard-img {
   max-width: 100%;
   height: auto;
   border-radius: 8px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15); /* 3D Shadow */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
   display: block;
 }
 
+.mobile-img {
+  width: 100%;            
+  max-width: 300px;       
+  height: auto;           
+  border-radius: 12px;    
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+  object-fit: contain;    
+  display: block;         
+}
+
+.mobile-gallery-row {
+  display: flex;
+  justify-content: center;
+  gap: 30px;              
+  flex-wrap: wrap;
+  align-items: flex-start; 
+}
+
 /* =========================================
-   MOBILE RESPONSIVE
+   MOBILE RESPONSIVE (UPDATED)
    ========================================= */
 @media (max-width: 768px) {
   .project-header-layout,
@@ -319,38 +348,28 @@ html {
     gap: 40px;
   }
 
-  .color-row {
-    flex-wrap: wrap;
-  }
-
   .ds-h1 {
     font-size: 36px;
   }
+
+  /* COLOR PALETTE - MOBILE ADJUSTMENTS */
+  .color-row {
+    gap: 15px; 
+    /* Grid columns removed, Flex handles spacing naturally */
+  }
+
+  .color-circle {
+    width: 45px;  /* Make circles smaller for mobile */
+    height: 45px;
+  }
+  
+  .color-hex {
+    font-size: 10px; /* Reduce text size slightly */
+  }
 }
 
-/* Purana code hata kar ye naya code paste karein */
-
-.mobile-img {
-  width: 100%;             /* 30% ki jagah 100% karein taaki wo parent ke hisab se adjust ho */
-  max-width: 300px;        /* Size limit */
-  height: auto;            /* Aspect ratio maintain karega */
-  border-radius: 12px;     /* Thoda smooth roundness */
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15); /* Behtar shadow */
-  object-fit: contain;     /* Image ko katne se bachayega */
-  display: block;          /* Extra gap hatane ke liye */
-}
-
-.mobile-gallery-row {
-  display: flex;
-  justify-content: center;
-  gap: 30px;               /* Beech ka gap */
-  flex-wrap: wrap;
-  align-items: flex-start; /* Top se align karein */
-}
-
-/* Responsive fix for very small screens */
 @media (max-width: 600px) {
   .mobile-img {
-    width: 45%; /* On mobile screens, show 2 per row or adjust as needed */
+    width: 45%; 
   }
 }

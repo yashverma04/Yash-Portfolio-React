@@ -18,14 +18,21 @@ import p2Mob3 from '../assets/Smart Bot Ai Deshboad and Mobile/Mobile 3.png';
 import p3Dashboard from '../assets/Daily Travel/Daily Travel Desktop.png';
 import p4Dashboard from '../assets/FDDI/FDDI Desktop.png';
 
-// --- DATA ---
+// --- DATA (UPDATED WITH DESIGN-FOCUSED FEATURES) ---
 const projectsData = [
   {
     id: 1,
     title: "My Cable TV",
+    introHeading: "MyCableTV: Bridging the Gap Between Cable & Streaming.",
     description: "MyCableTV is a digital platform designed to bridge the gap between traditional cable services and modern streaming interfaces.",
     subDescription: "The goal was to create a landing page and user dashboard that allows customers to easily browse channel packs, manage their subscriptions, and get support.",
-    features: ["Customized Channel Packs", "Real-time Usage Tracking", "HD & 4K Content", "24/7 Support"],
+    // Updated Features: Focused on Dashboard & UX
+    features: [
+        "User-Centric Dashboard", 
+        "Streamlined Subscription Flow", 
+        "Interactive Channel Grid", 
+        "Responsive Layout"
+    ],
     role: "UI/UX Designer",
     tools: "Figma, Photoshop",
     timeline: "3 Weeks",
@@ -40,16 +47,23 @@ const projectsData = [
   },
   {
     id: 2,
-    title: "Smart Boat Ai",
-    description: "Smart Boat Ai is an innovative solution for marine navigation using artificial intelligence.",
-    subDescription: "Focused on creating an intuitive dashboard for captains to monitor fuel, route efficiency, and weather conditions in real-time.",
-    features: ["AI Route Planning", "Weather Alerts", "Fuel Optimization", "Voice Commands"],
-    role: "Product Designer",
-    tools: "Figma, React",
-    timeline: "4 Weeks",
+    title: "Smart Bot AI",
+    introHeading: "Meet Smart Bot AI: Your Intelligent Digital Assistant.", 
+    description: "In a world where speed matters, Smart Bot AI is your bridge to instant answers and seamless automation.",
+    subDescription: "Powered by cutting-edge Natural Language Processing (NLP), Smart Bot AI understands more than just keywords—it understands you. Whether you are asking complex questions or looking to automate daily tasks, our intelligent agent interprets your needs and responds with precision.",
+    // Updated Features: Focused on Chat UI & Visualization
+    features: [
+        "Minimalist Chat Interface", 
+        "Voice Interaction Visuals", 
+        "Data-Driven Dashboard", 
+        "Adaptive Dark Mode"
+    ],
+    role: "UI/UX Designer",
+    tools: "Figma, Photoshop, Illustrator",
+    timeline: "1 Week",
     designSystem: {
       font: "Poppins",
-      colors: ["#10AC84", "#54A0FF", "#5F27CD", "#FFFFFF"]
+      colors: ["#002C70", "#4DB848", "#F57272", "#F8F8F8"]
     },
     dashboardImage: p2Dashboard,
     mobileImage1: p2Mob1,
@@ -59,30 +73,46 @@ const projectsData = [
   {
     id: 3,
     title: "Daily Travel",
-    description: "A travel booking platform focused on creating memorable journeys.",
-    subDescription: "Designed a clean interface for booking hotels and homestays easily.",
-    features: ["Easy Booking Flow", "Destination Guides", "User Reviews", "Secure Payments"],
+    introHeading: "Daily Travel: Your Companion for Memorable Journeys.",
+    description: "The primary goal of this landing page is to inspire wanderlust while providing a direct interface for users to book accommodations like hotels and homestays.",
+    subDescription: "The design utilizes a clean, professional aesthetic with a blue and white color palette to build trust. It seamlessly combines functional booking tools with editorial-style content to engage users at every stage of their travel planning process.",
+    // Updated Features: Focused on Booking UX & Visuals
+    features: [
+        "Immersive Hero Section", 
+        "Simplified Booking Steps", 
+        "Interactive Map UI", 
+        "Trust-Centric Layout"
+    ],
     role: "UI Designer",
     tools: "Figma, Adobe XD",
     timeline: "2 Weeks",
     designSystem: {
       font: "Open Sans",
-      colors: ["#FF6B6B", "#4ECDC4", "#FFE66D", "#1A535C"]
+      colors: ["#142748", "#282828", "#FFFFFF"]
     },
     dashboardImage: p3Dashboard,
   },
   {
     id: 4,
     title: "FDDI",
-    description: "Fashion Design and Development Institute landing page redesign.",
-    subDescription: "Highlighting fashion trends and academic courses with a modern look.",
-    features: ["Course Showcase", "Student Gallery", "Event Calendar", "Alumni Network"],
+    introHeading: "FDDI: Shaping the Future of Fashion & Footwear Design.",
+    description: "A strategic redesign of the FDDI web presence to align with global fashion standards. The goal was to create a dynamic platform that attracts creative talent and simplifies the admission journey.",
+    subDescription: "Utilizing a 'Growth & Nature' color palette (Leaf Green & Forest Green), the interface balances academic professionalism with creative flair. Key sections like Student Work and Industry Partners are highlighted to build credibility and inspire future designers.",
+    // Updated Features: Focused on Editorial Style & Structure
+    features: [
+        "Editorial Style Layout", 
+        "Dynamic Portfolio Grid", 
+        "Clear Navigation Structure", 
+        "Visual Hierarchy"
+    ],
     role: "Web Designer",
     tools: "Figma, Illustrator",
     timeline: "3 Weeks",
     designSystem: {
       font: "Montserrat",
-      colors: ["#2C3E50", "#E74C3C", "#ECF0F1", "#3498DB"]
+      colors: [
+        "#6A9E28", "#132714", "#F7F5F1", "#E8F3DE", "#E1F5FE", "#FFFFFF", "#333333", "#666666" 
+      ]
     },
     dashboardImage: p4Dashboard,
   }
@@ -94,10 +124,8 @@ const ProjectDetails = () => {
   const { pathname } = useLocation();
   const project = projectsData.find((p) => p.id === parseInt(id));
 
-  // ✅ STATE TO CONTROL ANIMATION TIMING
   const [isLoaded, setIsLoaded] = useState(false);
 
-  // ✅ SCROLL TO TOP & DELAYED ANIMATION START
   useEffect(() => {
     setIsLoaded(false);
     window.scrollTo({
@@ -113,7 +141,6 @@ const ProjectDetails = () => {
     return () => clearTimeout(timer);
   }, [pathname]);
 
-  // --- VARIANTS ---
   const staggerContainer = {
     hidden: { opacity: 0 },
     visible: {
@@ -137,7 +164,6 @@ const ProjectDetails = () => {
     visible: { opacity: 1, scale: 1, transition: { duration: 1.2, ease: "easeInOut" } }
   };
 
-  // ✅ Back Button sirf yahan rahega (Jab details nahi hain)
   if (!project) {
     return (
       <div style={{ textAlign: 'center', padding: '100px 20px' }}>
@@ -153,12 +179,12 @@ const ProjectDetails = () => {
     );
   }
 
-  // ✅ Yahan se Back Button hata diya gaya hai
   return (
     <div className="project-details-page">
       
       {/* OVERVIEW SECTION */}
       <motion.div 
+        id="about-project" 
         className="overview-section"
         initial="hidden"
         whileInView={isLoaded ? "visible" : undefined} 
@@ -169,6 +195,12 @@ const ProjectDetails = () => {
           <div className="project-header-layout">
             <div className="project-info-left">
               <h1 className="section-title">About the Project</h1>
+              
+              {/* --- BOLD INTRO HEADING --- */}
+              {project.introHeading && (
+                <h3 className="intro-heading">{project.introHeading}</h3>
+              )}
+              
               <p className="project-desc">{project.description}</p>
               <p className="project-desc">{project.subDescription}</p>
               
@@ -218,6 +250,7 @@ const ProjectDetails = () => {
       {/* DESIGN SYSTEM SECTION */}
       {project.designSystem && (
         <motion.div 
+          id="design-system"
           className="design-system-section"
           initial="hidden"
           whileInView={isLoaded ? "visible" : undefined}
@@ -265,7 +298,7 @@ const ProjectDetails = () => {
       )}
 
       {/* VISUAL SHOWCASE SECTION */}
-      <div className="design-system-section">
+      <div id="visual-showcase" className="design-system-section">
         <div className="container-custom">
           <motion.div 
             className="title-wrapper"
