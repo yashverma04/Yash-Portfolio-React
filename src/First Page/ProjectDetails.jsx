@@ -20,18 +20,18 @@ import p4Dashboard from '../assets/FDDI/FDDI Desktop.png';
 
 // --- DATA (UPDATED WITH DESIGN-FOCUSED FEATURES) ---
 const projectsData = [
-  {
+ {
     id: 1,
-    title: "My Cable TV",
-    introHeading: "MyCableTV: Bridging the Gap Between Cable & Streaming.",
-    description: "MyCableTV is a digital platform designed to bridge the gap between traditional cable services and modern streaming interfaces.",
-    subDescription: "The goal was to create a landing page and user dashboard that allows customers to easily browse channel packs, manage their subscriptions, and get support.",
+    title: "MyCableTV",
+    introHeading: "India's First Digital Platform for Cable TV Management.",
+    description: "MyCableTV is a comprehensive digital solution that connects subscribers with their Local Cable TV Service Providers. It simplifies the management of Set Top Box connections, bill payments, and service requests through a unified interface.",
+    subDescription: "The platform empowers users to manage prepaid/postpaid payments, view invoices, and track payment history while providing a direct channel for raising service requests and managing account details.",
     // Updated Features: Focused on Dashboard & UX
     features: [
-        "User-Centric Dashboard", 
-        "Streamlined Subscription Flow", 
-        "Interactive Channel Grid", 
-        "Responsive Layout"
+        "Online Bill Payments (Prepaid/Postpaid)", 
+        "Service Request Management", 
+        "Invoice & Payment History Tracking", 
+        "Set-Top Box Account Control"
     ],
     role: "UI/UX Designer",
     tools: "Figma, Photoshop",
@@ -44,7 +44,7 @@ const projectsData = [
     mobileImage1: p1Mob1,
     mobileImage2: p1Mob2,
     mobileImage3: p1Mob3
-  },
+},
   {
     id: 2,
     title: "Smart Bot AI",
