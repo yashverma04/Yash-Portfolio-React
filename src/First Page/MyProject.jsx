@@ -151,14 +151,22 @@ export const MyProject = () => {
         ))}
       </div>
 
-      {/* 3. Detailed Features Section */}
+      {/* 3. Detailed Features Section (Updated with Timeline) */}
       <div className="features-container">
+        {/* Yeh background line hai */}
+        <div className="timeline-line"></div>
+
         {featuredProjects.map((feature, index) => (
           <div
             key={feature.id}
             ref={el => featureRefs.current[index] = el}
             className={`feature-row ${featuresVisible[index] ? 'visible' : ''}`}
           >
+            {/* Number Circle Marker */}
+            <div className="feature-number">
+              <span>{index + 1}</span>
+            </div>
+
             <div className="feature-image-wrapper">
               <img
                 src={feature.imageUrl}
