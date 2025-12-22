@@ -154,6 +154,7 @@ h3 {
   cursor: pointer;
   transition: all 0.3s ease;
   font-size: 20px;
+  text-decoration: none; /* Underline hatane ke liye */ 
 }
 
 .social-btn:hover {
@@ -161,6 +162,8 @@ h3 {
   color: white;
   transform: translateY(-3px);
 }
+
+
 
 /* --- Bottom Bar (Desktop Default) --- */
 .bottom-bar {

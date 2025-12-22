@@ -95,9 +95,26 @@ const Footer = () => {
               </div>
 
               <div className="social-icons">
-                <div className="social-btn"><i className="fa-brands fa-instagram"></i></div>
-                <div className="social-btn"><i className="fa-brands fa-linkedin-in"></i></div>
-              </div>
+    {/* Instagram Button */}
+    <a 
+      // href="https://www.instagram.com/aapka_username" 
+      className="social-btn" 
+      target="_blank" 
+      rel="noopener noreferrer"
+    >
+      <i className="fa-brands fa-instagram"></i>
+    </a>
+
+    {/* LinkedIn Button */}
+    <a 
+      href="https://www.linkedin.com/in/yash-verma-217a89244?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" 
+      className="social-btn" 
+      target="_blank" 
+      rel="noopener noreferrer"
+    >
+      <i className="fa-brands fa-linkedin-in"></i>
+    </a>
+</div>
             </div>
           </div>
 
