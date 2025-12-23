@@ -6,8 +6,6 @@
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-
-
 .main-container {
     max-width: 1200px;
     margin: 0 auto;
@@ -29,15 +27,8 @@
 }
 
 @keyframes fadeInDown {
-    from {
-        opacity: 0;
-        transform: translateY(-30px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 .header.visible h1 {
@@ -58,123 +49,54 @@
     border-radius: 12px;
     overflow: hidden;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-    /* Smooth Transition Enable ki hai */
     transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
     display: flex;
     flex-direction: column;
     opacity: 0;
-
-    /* Animation ke liye shuruwat me margin niche rakha hai */
     margin-top: 40px;
-
-    /* Border transparent taki hover pe layout na hile */
     border: 2px solid transparent;
 }
 
-/* Updated Animation: Transform use nahi karega, taaki Hover smooth rahe */
 @keyframes slideInUp {
-    from {
-        opacity: 0;
-        margin-top: 40px;
-    }
-
-    to {
-        opacity: 1;
-        margin-top: 0;
-    }
+    from { opacity: 0; margin-top: 40px; }
+    to { opacity: 1; margin-top: 0; }
 }
 
 .project-card.visible {
     animation: slideInUp 0.7s ease-out forwards;
 }
 
-/* Stagger delays */
-.projects-grid>div:nth-child(1).visible {
-    animation-delay: 0.1s;
-}
+/* Grid Stagger Delays */
+.projects-grid > div:nth-child(1).visible { animation-delay: 0.1s; }
+.projects-grid > div:nth-child(2).visible { animation-delay: 0.2s; }
+.projects-grid > div:nth-child(3).visible { animation-delay: 0.3s; }
+.projects-grid > div:nth-child(4).visible { animation-delay: 0.4s; }
+.projects-grid > div:nth-child(5).visible { animation-delay: 0.5s; }
+.projects-grid > div:nth-child(6).visible { animation-delay: 0.6s; }
 
-.projects-grid>div:nth-child(2).visible {
-    animation-delay: 0.2s;
-}
-
-.projects-grid>div:nth-child(3).visible {
-    animation-delay: 0.3s;
-}
-
-.projects-grid>div:nth-child(4).visible {
-    animation-delay: 0.4s;
-}
-
-.projects-grid>div:nth-child(5).visible {
-    animation-delay: 0.5s;
-}
-
-.projects-grid>div:nth-child(6).visible {
-    animation-delay: 0.6s;
-}
-
-/* --- SMOOTH HOVER EFFECT --- */
 .project-card:hover {
-    /* Ab bina !important ke smooth chalega */
     transform: translateY(-12px);
-
-    /* Deep Blue Shadow */
     box-shadow: 0 20px 40px rgba(0, 136, 255, 0.2);
-
-    /* Border Color */
     border-color: #0088ff;
 }
 
-.card-image-container {
-    width: 100%;
-    height: 220px;
-    overflow: hidden;
-    position: relative;
-}
+.card-image-container { width: 100%; height: 220px; overflow: hidden; position: relative; }
+.project-image { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card-content { padding: 30px; text-align: center; background-color: #fff; flex-grow: 1; }
+.category { color: #0088ff; font-weight: 700; font-size: 0.9rem; text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px; }
+.project-title { font-size: 18px; font-weight: 500; color: #333; margin: 0; line-height: 1.4; }
 
-.project-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-.card-content {
-    padding: 30px;
-    text-align: center;
-    background-color: #fff;
-    flex-grow: 1;
-}
-
-.category {
-    color: #0088ff;
-    font-weight: 700;
-    font-size: 0.9rem;
-    text-transform: uppercase;
-    margin-bottom: 8px;
-    letter-spacing: 0.5px;
-}
-
-.project-title {
-    font-size: 18px;
-    font-weight: 500;
-    color: #333;
-    margin: 0;
-    line-height: 1.4;
-}
-
-/* --- UPDATED FEATURE SECTION (TIMELINE STYLE) --- */
+/* --- FEATURE SECTION (SLIDE ANIMATIONS) --- */
 
 .features-container {
-    position: relative; /* Line ko align karne ke liye */
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 120px; /* Projects ke beech thoda zyada gap taki line dikhe */
+    gap: 120px;
     padding: 60px 0;
+    overflow-x: hidden; /* Slide animation ke liye overflow hide kiya */
 }
 
-/* 1. Vertical Gradient Line (Center Mein) */
-/* Vertical Gradient Line with Transparency at ends */
 .features-container::before {
     content: '';
     position: absolute;
@@ -182,18 +104,21 @@
     top: 0;
     bottom: 0;
     width: 4px;
-    /* Upar 0% aur niche 100% par transparent rakha hai */
-    background: linear-gradient(
-        to bottom, 
-        transparent 0%, 
-        #0088ff13 15%, 
-        #00c6ff 50%, 
-        #0088ff13 85%, 
-        transparent 100%
-    );
+    background: linear-gradient(to bottom, transparent 0%, #0088ff13 15%, #00c6ff 50%, #0088ff13 85%, transparent 100%);
     transform: translateX(-50%);
     z-index: 0;
     border-radius: 10px;
+}
+
+/* Animations Definitions */
+@keyframes slideFromLeft {
+    from { opacity: 0; transform: translateX(-150px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideFromRight {
+    from { opacity: 0; transform: translateX(150px); }
+    to { opacity: 1; transform: translateX(0); }
 }
 
 .feature-row {
@@ -204,15 +129,23 @@
     position: relative;
     z-index: 1;
     width: 100%;
-    opacity: 0;
-    transform: translateY(50px);
+    opacity: 0; /* Initially Hidden */
 }
 
-.feature-row.visible {
-    animation: fadeInUpTransform 0.8s ease-out forwards;
+/* Left sliding features (1st and 3rd) */
+.feature-row.feature-left.visible {
+    animation: slideFromLeft 0.8s ease-out forwards;
 }
 
-/* 2. Numbered Circle (Blue Circle with 1,2,3) */
+/* Right sliding features (2nd) */
+.feature-row.feature-right.visible {
+    animation: slideFromRight 0.8s ease-out forwards;
+}
+
+.feature-row:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
 .feature-number {
     position: absolute;
     left: 50%;
@@ -220,7 +153,7 @@
     width: 50px;
     height: 50px;
     background-color: #0088ff;
-    border: 5px solid #fff; /* White border taki line ke upar pop ho */
+    border: 5px solid #fff;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -232,101 +165,38 @@
     z-index: 2;
 }
 
-@keyframes fadeInUpTransform {
-    from {
-        opacity: 0;
-        transform: translateY(50px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.feature-row:nth-child(even) {
-    flex-direction: row-reverse;
-}
-
-/* Dono side ke content ki width thodi kam ki hai taki line center mein clear dikhe */
-.feature-image-wrapper {
-    flex: 1;
-    max-width: 42%; 
-}
-
-.feature-image {
-    width: 100%;
-    height: auto;
-    border-radius: 20px;
-    display: block;
-}
-
-.feature-content {
-    flex: 1;
-    max-width: 42%;
-}
-
-.feature-title {
-    font-size: 2.5rem;
-    font-weight: 600;
-    color: #222;
-    margin-bottom: 20px;
-}
-
-.feature-desc {
-    font-size: 1rem;
-    line-height: 1.8;
-    color: #555;
-    text-align: justify;
-}
-
-.brand-highlight {
-    color: #0088ff;
-    font-weight: 700;
-}
+.feature-image-wrapper { flex: 1; max-width: 42%; }
+.feature-image { width: 100%; height: auto; border-radius: 20px; display: block; }
+.feature-content { flex: 1; max-width: 42%; }
+.feature-title { font-size: 2.5rem; font-weight: 600; color: #222; margin-bottom: 20px; }
+.feature-desc { font-size: 1rem; line-height: 1.8; color: #555; text-align: justify; }
+.brand-highlight { color: #0088ff; font-weight: 700; }
 
 /* --- RESPONSIVE FIXES --- */
 
 @media (max-width: 900px) {
-    /* Mobile par line ko left side shift kar diya */
-    .features-container::before {
-        left: 20px;
-        transform: none;
-    }
-
-    .feature-number {
-        left: 20px;
-        transform: translateX(-50%);
-        width: 40px;
-        height: 40px;
-        font-size: 1rem;
-    }
-
-    .feature-row,
-    .feature-row:nth-child(even) {
+    .features-container::before { left: 20px; transform: none; }
+    .feature-number { left: 20px; transform: translateX(-50%); width: 40px; height: 40px; font-size: 1rem; }
+    
+    .feature-row, .feature-row:nth-child(even) {
         flex-direction: column;
         align-items: flex-start;
-        padding-left: 60px; /* Line ke liye space */
+        padding-left: 60px;
         gap: 30px;
     }
 
-    .feature-image-wrapper,
-    .feature-content {
-        max-width: 100%;
-        width: 100%;
+    /* Mobile par side slide ki jagah simple fade-in up */
+    @keyframes mobileFadeIn {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
     }
 
-    .feature-title {
-        text-align: left;
-        font-size: 2rem;
+    .feature-row.feature-left.visible, 
+    .feature-row.feature-right.visible {
+        animation: mobileFadeIn 0.8s ease-out forwards;
     }
 
-    .feature-desc {
-        text-align: left;
-    }
-}
-
-@media (max-width: 600px) {
-    .header h1 {
-        font-size: 2rem;
-    }
+    .feature-image-wrapper, .feature-content { max-width: 100%; width: 100%; }
+    .feature-title { text-align: left; font-size: 2rem; }
+    .feature-desc { text-align: left; }
 }
