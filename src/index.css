@@ -3,7 +3,7 @@
             
             /* --- UPDATED BRIGHTER BACKGROUND START --- */
             /* Base color: Thoda sa off-white/blue tint */
-            background-color: #f0f6ff;
+            background-color: #000000;
             
             /* Ab opacity ko 0.08 se badhakar 0.25 (25%) kar diya hai aur 3 colors mix kiye hain */
             background-image: 
@@ -20,7 +20,7 @@
             background-size: 100% 100%; /* Poora cover karega */
             /* --- UPDATED BRIGHTER BACKGROUND END --- */
 
-            color: #333;
+            color: #ffffff;
             overflow-x: hidden;
             font-size: 16px;
             line-height: 1.6;
