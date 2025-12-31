@@ -342,6 +342,19 @@ html {
    MOBILE RESPONSIVE (UPDATED)
    ========================================= */
 @media (max-width: 768px) {
+  /* --- NEW: Feature Grid Single Column Fix --- */
+  .feature-grid {
+    grid-template-columns: 1fr; /* Isse items ek ke niche ek aayenge */
+    gap: 12px;                  /* Items ke beech thoda vertical space */
+    padding: 0 5px;
+  }
+
+  .feature-item {
+    padding: 6px 0;             /* Side padding kam karke vertical alignment */
+    font-size: 15px;            /* Mobile par readability ke liye thoda bada font */
+  }
+
+  /* --- Baki Purana Code --- */
   .project-header-layout,
   .ds-layout {
     flex-direction: column;
@@ -355,16 +368,15 @@ html {
   /* COLOR PALETTE - MOBILE ADJUSTMENTS */
   .color-row {
     gap: 15px; 
-    /* Grid columns removed, Flex handles spacing naturally */
   }
 
   .color-circle {
-    width: 45px;  /* Make circles smaller for mobile */
+    width: 45px;
     height: 45px;
   }
   
   .color-hex {
-    font-size: 10px; /* Reduce text size slightly */
+    font-size: 10px;
   }
 }
 
