@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import "../Style/ProjectDetails.css";
-import myButtonImage from '../assets/back.png'; 
+import myButtonImage from '../assets/back.png';
 
 // --- IMPORTS ---
 import p1Dashboard from '../assets/Mycable Tv landing Page/Screen 1.png';
@@ -20,7 +20,7 @@ import p4Dashboard from '../assets/FDDI/FDDI Desktop.png';
 
 // --- DATA (UPDATED WITH DESIGN-FOCUSED FEATURES) ---
 const projectsData = [
- {
+  {
     id: 1,
     title: "MyCableTV",
     introHeading: "India's First Digital Platform for Cable TV Management.",
@@ -28,10 +28,10 @@ const projectsData = [
     subDescription: "The platform empowers users to manage prepaid/postpaid payments, view invoices, and track payment history while providing a direct channel for raising service requests and managing account details.",
     // Updated Features: Focused on Dashboard & UX
     features: [
-        "Online Bill Payments (Prepaid/Postpaid)", 
-        "Service Request Management", 
-        "Invoice & Payment History Tracking", 
-        "Set-Top Box Account Control"
+      "Online Bill Payments (Prepaid/Postpaid)",
+      "Service Request Management",
+      "Invoice & Payment History Tracking",
+      "Set-Top Box Account Control"
     ],
     role: "UI/UX Designer",
     tools: "Figma, Photoshop",
@@ -44,19 +44,19 @@ const projectsData = [
     mobileImage1: p1Mob1,
     mobileImage2: p1Mob2,
     mobileImage3: p1Mob3
-},
+  },
   {
     id: 2,
     title: "Smart Bot AI",
-    introHeading: "Meet Smart Bot AI: Your Intelligent Digital Assistant.", 
+    introHeading: "Meet Smart Bot AI: Your Intelligent Digital Assistant.",
     description: "In a world where speed matters, Smart Bot AI is your bridge to instant answers and seamless automation.",
     subDescription: "Powered by cutting-edge Natural Language Processing (NLP), Smart Bot AI understands more than just keywords—it understands you. Whether you are asking complex questions or looking to automate daily tasks, our intelligent agent interprets your needs and responds with precision.",
     // Updated Features: Focused on Chat UI & Visualization
     features: [
-        "Minimalist Chat Interface", 
-        "Voice Interaction Visuals", 
-        "Data-Driven Dashboard", 
-        "Adaptive Dark Mode"
+      "Minimalist Chat Interface",
+      "Voice Interaction Visuals",
+      "Data-Driven Dashboard",
+      "Adaptive Dark Mode"
     ],
     role: "UI/UX Designer",
     tools: "Figma, Photoshop, Illustrator",
@@ -78,10 +78,10 @@ const projectsData = [
     subDescription: "The design utilizes a clean, professional aesthetic with a blue and white color palette to build trust. It seamlessly combines functional booking tools with editorial-style content to engage users at every stage of their travel planning process.",
     // Updated Features: Focused on Booking UX & Visuals
     features: [
-        "Immersive Hero Section", 
-        "Simplified Booking Steps", 
-        "Interactive Map UI", 
-        "Trust-Centric Layout"
+      "Immersive Hero Section",
+      "Simplified Booking Steps",
+      "Interactive Map UI",
+      "Trust-Centric Layout"
     ],
     role: "UI Designer",
     tools: "Figma, Adobe XD",
@@ -100,10 +100,10 @@ const projectsData = [
     subDescription: "Utilizing a 'Growth & Nature' color palette (Leaf Green & Forest Green), the interface balances academic professionalism with creative flair. Key sections like Student Work and Industry Partners are highlighted to build credibility and inspire future designers.",
     // Updated Features: Focused on Editorial Style & Structure
     features: [
-        "Editorial Style Layout", 
-        "Dynamic Portfolio Grid", 
-        "Clear Navigation Structure", 
-        "Visual Hierarchy"
+      "Editorial Style Layout",
+      "Dynamic Portfolio Grid",
+      "Clear Navigation Structure",
+      "Visual Hierarchy"
     ],
     role: "Web Designer",
     tools: "Figma, Illustrator",
@@ -111,7 +111,7 @@ const projectsData = [
     designSystem: {
       font: "Montserrat",
       colors: [
-        "#6A9E28", "#132714", "#F7F5F1", "#E8F3DE", "#E1F5FE", "#FFFFFF", "#333333", "#666666" 
+        "#6A9E28", "#132714", "#F7F5F1", "#E8F3DE", "#E1F5FE", "#FFFFFF", "#333333", "#666666"
       ]
     },
     dashboardImage: p4Dashboard,
@@ -181,13 +181,13 @@ const ProjectDetails = () => {
 
   return (
     <div className="project-details-page">
-      
+
       {/* OVERVIEW SECTION */}
-      <motion.div 
-        id="about-project" 
+      <motion.div
+        id="about-project"
         className="overview-section"
         initial="hidden"
-        whileInView={isLoaded ? "visible" : undefined} 
+        whileInView={isLoaded ? "visible" : undefined}
         viewport={{ once: true, amount: 0.1 }}
         variants={sectionVariant}
       >
@@ -195,18 +195,18 @@ const ProjectDetails = () => {
           <div className="project-header-layout">
             <div className="project-info-left">
               <h1 className="section-title">About the Project</h1>
-              
+
               {/* --- BOLD INTRO HEADING --- */}
               {project.introHeading && (
                 <h3 className="intro-heading">{project.introHeading}</h3>
               )}
-              
+
               <p className="project-desc">{project.description}</p>
               <p className="project-desc">{project.subDescription}</p>
-              
+
               <div className="features-block">
                 <h3>Key Features:</h3>
-                <motion.ul 
+                <motion.ul
                   className="feature-grid"
                   variants={staggerContainer}
                   initial="hidden"
@@ -214,19 +214,20 @@ const ProjectDetails = () => {
                   viewport={{ once: true, amount: 0.2 }}
                 >
                   {project.features.map((feature, index) => (
-                    <motion.li 
-                      key={index} 
+                    <motion.li
+                      key={index}
                       className="feature-item"
                       variants={itemVariant}
                     >
-                      <span className="check-icon">✔</span> {feature}
+                      {/* \u2714 tick mark hai aur \uFE0E text mode force karta hai */}
+                      <span className="check-icon">{"\u2714\uFE0E"}</span> {feature}
                     </motion.li>
                   ))}
                 </motion.ul>
               </div>
             </div>
-            
-            <motion.div 
+
+            <motion.div
               className="project-info-right"
               variants={sectionVariant}
             >
@@ -234,11 +235,11 @@ const ProjectDetails = () => {
                 <span className="info-label">Role</span>
                 <h4 className="info-value">{project.role}</h4>
               </div>
-              <div className="info-card" style={{marginTop: '20px'}}>
+              <div className="info-card" style={{ marginTop: '20px' }}>
                 <span className="info-label">Tools Used</span>
                 <h4 className="info-value">{project.tools}</h4>
               </div>
-              <div className="info-card" style={{marginTop: '20px'}}>
+              <div className="info-card" style={{ marginTop: '20px' }}>
                 <span className="info-label">Timeline</span>
                 <h4 className="info-value">{project.timeline}</h4>
               </div>
@@ -249,7 +250,7 @@ const ProjectDetails = () => {
 
       {/* DESIGN SYSTEM SECTION */}
       {project.designSystem && (
-        <motion.div 
+        <motion.div
           id="design-system"
           className="design-system-section"
           initial="hidden"
@@ -270,10 +271,10 @@ const ProjectDetails = () => {
                   </p>
                 </div>
               </div>
-              
+
               <div className="ds-right">
                 <h4 className="color-section-title">Color Palette</h4>
-                <motion.div 
+                <motion.div
                   className="color-row"
                   variants={staggerContainer}
                   initial="hidden"
@@ -281,8 +282,8 @@ const ProjectDetails = () => {
                   viewport={{ once: true }}
                 >
                   {project.designSystem.colors.map((color, index) => (
-                    <motion.div 
-                      key={index} 
+                    <motion.div
+                      key={index}
                       className="color-item"
                       variants={itemVariant}
                     >
@@ -300,7 +301,7 @@ const ProjectDetails = () => {
       {/* VISUAL SHOWCASE SECTION */}
       <div id="visual-showcase" className="design-system-section">
         <div className="container-custom">
-          <motion.div 
+          <motion.div
             className="title-wrapper"
             initial="hidden"
             whileInView={isLoaded ? "visible" : undefined}
@@ -315,13 +316,13 @@ const ProjectDetails = () => {
 
           {/* DASHBOARD IMAGE */}
           {project.dashboardImage && (
-            <motion.div 
+            <motion.div
               className="dashboard-container"
               initial="hidden"
               whileInView={isLoaded ? "visible" : undefined}
               viewport={{ once: true, amount: 0.1 }}
               variants={imageAnim}
-              style={{ willChange: "opacity, transform" }} 
+              style={{ willChange: "opacity, transform" }}
             >
               <h3 className="dashboard-heading">Dashboard View</h3>
               <div className="image-wrapper">
@@ -338,7 +339,7 @@ const ProjectDetails = () => {
           {/* MOBILE IMAGES */}
           {(project.mobileImage1 || project.mobileImage2 || project.mobileImage3) && (
             <div className="dashboard-container" style={{ marginTop: '50px' }}>
-              <motion.h3 
+              <motion.h3
                 className="dashboard-heading"
                 initial={{ opacity: 0 }}
                 whileInView={isLoaded ? { opacity: 1 } : undefined}
@@ -347,8 +348,8 @@ const ProjectDetails = () => {
               >
                 Mobile View
               </motion.h3>
-              
-              <motion.div 
+
+              <motion.div
                 className="mobile-gallery-row"
                 variants={staggerContainer}
                 initial="hidden"
@@ -356,28 +357,28 @@ const ProjectDetails = () => {
                 viewport={{ once: true, amount: 0.1 }}
               >
                 {project.mobileImage1 && (
-                  <motion.img 
-                    src={project.mobileImage1} 
-                    alt="Mobile UI 1" 
-                    className="mobile-img" 
-                    variants={itemVariant} 
+                  <motion.img
+                    src={project.mobileImage1}
+                    alt="Mobile UI 1"
+                    className="mobile-img"
+                    variants={itemVariant}
                     loading="lazy"
                   />
                 )}
                 {project.mobileImage2 && (
-                  <motion.img 
-                    src={project.mobileImage2} 
-                    alt="Mobile UI 2" 
-                    className="mobile-img" 
+                  <motion.img
+                    src={project.mobileImage2}
+                    alt="Mobile UI 2"
+                    className="mobile-img"
                     variants={itemVariant}
                     loading="lazy"
                   />
                 )}
                 {project.mobileImage3 && (
-                  <motion.img 
-                    src={project.mobileImage3} 
-                    alt="Mobile UI 3" 
-                    className="mobile-img" 
+                  <motion.img
+                    src={project.mobileImage3}
+                    alt="Mobile UI 3"
+                    className="mobile-img"
                     variants={itemVariant}
                     loading="lazy"
                   />
