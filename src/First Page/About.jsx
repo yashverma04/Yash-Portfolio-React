@@ -81,7 +81,7 @@ export default function About() {
                                 display: 'inline-flex',
                                 alignItems: 'center',
                                 gap: '8px'
-                            }} 
+                            }}
                         >
                             DOWNLOAD RESUME
                             <Download size={20} strokeWidth={2.5} />
