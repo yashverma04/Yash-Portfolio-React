@@ -57,31 +57,28 @@ export default function About() {
                         </h2>
 
                         <div className="description">
+                            {/* Yahan se "I am UI/UX Designer" hata kar directly experience se start kiya hai */}
                             <p>
-                                My work revolves around understanding user needs, creating
-                                seamless interfaces, and delivering designs that balance
-                                functionality with aesthetics. Whether it's wireframes, prototypes, or
-                                final visual designs, I aim to create solutions that enhance usability
-                                and leave a lasting impressions.
+                                With over 1.5 years of experience in crafting user-centric digital products,
+                                I specialize in turning complex problems into intuitive and elegant designs.
+                                My work focuses on understanding user behavior to create seamless interfaces
+                                that balance functionality with aesthetics.
                             </p>
                             <p>
-                                I'm experienced working individually as well as working with a team
-                                to brainstorm and whiteboard concepts. I can create wireframes at
-                                varying levels of fidelity, and enjoy prototyping ideas. Also, I
-                                confidently use the skills from my previous profession of being a
-                                Legal Parliamentary Reporter, such as Stenography for note-taking
-                                during or after a user interviews to compile and organise the
-                                Qualitative Research data.
+                                I bridge the gap between business goals and user needs through a research-backed
+                                approach. Additionally, my background in frontend development (React) allows
+                                me to ensure that my designs are not only visually stunning but also technically
+                                feasible and high-performing.
                             </p>
                         </div>
 
                         <a
                             href={myResume}
-                            download="MyResume.pdf"    // Download hone par ye naam aayega
-                            className="resume-btn"     // Aapki purani styling yahan apply hogi
+                            download="Yash_Verma_Resume.pdf"
+                            className="resume-btn"
                             style={{
                                 textDecoration: 'none',
-                                display: 'inline-flex',  // Icon aur text ko align karne ke liye
+                                display: 'inline-flex',
                                 alignItems: 'center',
                                 gap: '8px'
                             }}
