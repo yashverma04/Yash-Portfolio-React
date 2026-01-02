@@ -10,6 +10,22 @@ export default function About() {
     const [textVisible, setTextVisible] = useState(false);
     const [imageVisible, setImageVisible] = useState(false);
 
+    // --- Dynamic Experience Calculation ---
+    const calculateExperience = () => {
+        const startDate = new Date('2024-09-01'); // Aapki joining date
+        const today = new Date();
+        
+        // Mahino ka fark nikalne ke liye
+        const totalMonths = (today.getFullYear() - startDate.getFullYear()) * 12 + (today.getMonth() - startDate.getMonth());
+        
+        // Isse 1.3, 1.4 jaisa format milega
+        const years = (totalMonths / 12).toFixed(1);
+        return years;
+    };
+
+    const experienceYears = calculateExperience();
+    // --------------------------------------
+
     useEffect(() => {
         const observer = new IntersectionObserver(
             (entries) => {
@@ -38,9 +54,7 @@ export default function About() {
 
     return (
         <>
-
             <div id="about" className="about-section">
-
                 {/* content */}
             </div>
             <div className="About">
@@ -57,9 +71,9 @@ export default function About() {
                         </h2>
 
                         <div className="description">
-                            {/* Yahan se "I am UI/UX Designer" hata kar directly experience se start kiya hai */}
                             <p>
-                                With over 1.5 years of experience in crafting user-centric digital products,
+                                {/* Experience ab yahan dynamic hai */}
+                                With over {experienceYears} years of experience in crafting user-centric digital products,
                                 I specialize in turning complex problems into intuitive and elegant designs.
                                 My work focuses on understanding user behavior to create seamless interfaces
                                 that balance functionality with aesthetics.
