@@ -20,9 +20,10 @@ import p3Dashboard from '../assets/Daily Travel/Daily Travel Desktop.png';
 import p4Dashboard from '../assets/FDDI/FDDI Desktop.png';
 
 import p5Dashboard from '../assets/Cartzilla/Cartzilla Desktop.png';
-// import p5Mob1 from '../assets/Smart Bot Ai Deshboad and Mobile/Mobile 1.png';
-// import p5Mob2 from '../assets/Smart Bot Ai Deshboad and Mobile/Mobile 2.png';
-// import p5Mob3 from '../assets/Smart Bot Ai Deshboad and Mobile/Mobile 3.png';
+// Change these:
+import p5Mob1 from '../assets/Cartzilla/Mobile1.png';
+import p5Mob2 from '../assets/Cartzilla/Mobile2.png';
+import p5Mob3 from '../assets/Cartzilla/Mobile3.png';
 // --- DATA (UPDATED WITH DESIGN-FOCUSED FEATURES) ---
 const projectsData = [
   {
@@ -142,9 +143,9 @@ const projectsData = [
       colors: ["#F5F7FA", "#333333ff", "#FF636C", "#48566A"] // Suggested: Wood Tan, Charcoal, Cream, Grey
     },
     dashboardImage: p5Dashboard,
-    // mobileImage1: p5Mob1,
-    // mobileImage2: p5Mob2,
-    // mobileImage3: p5Mob3
+    mobileImage1: p5Mob1,
+    mobileImage2: p5Mob2,
+    mobileImage3: p5Mob3
   },
 ];
 
