@@ -7,7 +7,7 @@ import MyCableTV from '../assets/1.png';
 import SmartBoatAi from '../assets/2.png';
 import TravelProject from '../assets/3.png';
 import FDDIProject from '../assets/4.png';
-import GenkiProject from '../assets/5.png';
+import CartzillaProject from '../assets/5.png';
 import CoffeeTownProject from '../assets/6.png';
 import MyCableTVMobile from '../assets/MyCable Tv Mobile.png';
 import SmartBoatAiMobile from '../assets/Smart Boat Mobile.png';
@@ -19,7 +19,7 @@ const gridProjects = [
   { id: 2, category: "Web Design", title: "SMART BOT AI Landing Page Design", imageUrl: SmartBoatAi },
   { id: 3, category: "Web Design", title: "Daily Travel Landing Page Design", imageUrl: TravelProject },
   { id: 4, category: "Web Design", title: "FDDI Landing Page Design", imageUrl: FDDIProject },
-  { id: 5, category: "Web Design", title: "Genki Landing Page Design", imageUrl: GenkiProject },
+  { id: 5, category: "Web Design", title: "Cartzilla Landing Page Design", imageUrl: CartzillaProject },
   { id: 6, category: "Coffee Town", title: "Coffee Town Landing Page Design", imageUrl: CoffeeTownProject },
 ];
 

@@ -16,8 +16,13 @@ import p2Mob2 from '../assets/Smart Bot Ai Deshboad and Mobile/Mobile 2.png';
 import p2Mob3 from '../assets/Smart Bot Ai Deshboad and Mobile/Mobile 3.png';
 
 import p3Dashboard from '../assets/Daily Travel/Daily Travel Desktop.png';
+
 import p4Dashboard from '../assets/FDDI/FDDI Desktop.png';
 
+import p5Dashboard from '../assets/Cartzilla/Cartzilla Desktop.png';
+// import p5Mob1 from '../assets/Smart Bot Ai Deshboad and Mobile/Mobile 1.png';
+// import p5Mob2 from '../assets/Smart Bot Ai Deshboad and Mobile/Mobile 2.png';
+// import p5Mob3 from '../assets/Smart Bot Ai Deshboad and Mobile/Mobile 3.png';
 // --- DATA (UPDATED WITH DESIGN-FOCUSED FEATURES) ---
 const projectsData = [
   {
@@ -115,7 +120,32 @@ const projectsData = [
       ]
     },
     dashboardImage: p4Dashboard,
-  }
+  },
+  {
+    id: 5,
+    title: "Cartzilla",
+    introHeading: "Cartzilla: Crafting Digital Spaces for Modern Living.",
+    description: "Cartzilla is a premium furniture and home decor storefront designed to simplify the journey from inspiration to home styling. The interface focuses on high-fidelity imagery and product storytelling, allowing users to experience the craftsmanship of each piece digitally.",
+    subDescription: "The design prioritizes 'Spatial Experience'—ensuring that every furniture piece feels tangible. Through a minimalist layout, refined typography, and intuitive filtering by room or material, I focused on creating a frictionless path to purchase while maintaining a sophisticated brand identity.",
+    // Updated Features for Furniture E-commerce
+    features: [
+      "Material & Texture Selector UI",
+      "Interactive Dimension Guides",
+      "Room-wise Curated Collections",
+      "Minimalist Product Storytelling"
+    ],
+    role: "UI/UX Designer",
+    tools: "Figma, Adobe Illustrator",
+    timeline: "2 Weeks",
+    designSystem: {
+      font: "Inter",
+      colors: ["#F5F7FA", "#000000", "#FF636C", "#48566A"] // Suggested: Wood Tan, Charcoal, Cream, Grey
+    },
+    dashboardImage: p5Dashboard,
+    // mobileImage1: p5Mob1,
+    // mobileImage2: p5Mob2,
+    // mobileImage3: p5Mob3
+  },
 ];
 
 const ProjectDetails = () => {
