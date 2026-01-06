@@ -139,7 +139,7 @@ const projectsData = [
     timeline: "2 Weeks",
     designSystem: {
       font: "Inter",
-      colors: ["#F5F7FA", "#000000", "#FF636C", "#48566A"] // Suggested: Wood Tan, Charcoal, Cream, Grey
+      colors: ["#F5F7FA", "#333333ff", "#FF636C", "#48566A"] // Suggested: Wood Tan, Charcoal, Cream, Grey
     },
     dashboardImage: p5Dashboard,
     // mobileImage1: p5Mob1,
