@@ -20,7 +20,7 @@ const gridProjects = [
   { id: 3, category: "Web Design", title: "Daily Travel Landing Page Design", imageUrl: TravelProject },
   { id: 4, category: "Web Design", title: "FDDI Landing Page Design", imageUrl: FDDIProject },
   { id: 5, category: "Web Design", title: "Cartzilla Landing Page Design", imageUrl: CartzillaProject },
-  { id: 6, category: "Coffee Town", title: "Coffee Town Landing Page Design", imageUrl: CoffeeTownProject },
+  { id: 6, category: "Web Design", title: "Coffee Town Landing Page Design", imageUrl: CoffeeTownProject },
 ];
 
 // 2. Detailed Feature Projects Data
