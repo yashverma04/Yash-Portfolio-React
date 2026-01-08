@@ -19,7 +19,7 @@ const gridProjects = [
   { id: 2, category: "Web Design", title: "SMART BOT AI Landing Page Design", imageUrl: SmartBoatAi },
   { id: 3, category: "Web Design", title: "Daily Travel Landing Page Design", imageUrl: TravelProject },
   { id: 4, category: "Web Design", title: "FDDI Landing Page Design", imageUrl: FDDIProject },
-  { id: 5, category: "Web Design", title: "Cartzilla Landing Page Design", imageUrl: CartzillaProject },
+  { id: 5, category: "Web Design", title: "Stay Soft Landing Page Design", imageUrl: StaySoftProject },
   { id: 6, category: "Web Design", title: "Coffee Town Landing Page Design", imageUrl: CoffeeTownProject },
 ];
 

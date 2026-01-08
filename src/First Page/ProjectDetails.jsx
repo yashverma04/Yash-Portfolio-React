@@ -19,11 +19,10 @@ import p3Dashboard from '../assets/Daily Travel/Daily Travel Desktop.png';
 
 import p4Dashboard from '../assets/FDDI/FDDI Desktop.png';
 
-import p5Dashboard from '../assets/Cartzilla/Cartzilla Desktop.png';
-// Change these:
-import p5Mob1 from '../assets/Cartzilla/Mobile1.png';
-import p5Mob2 from '../assets/Cartzilla/Mobile2.png';
-import p5Mob3 from '../assets/Cartzilla/Mobile3.png';
+import p5Dashboard from '../assets/StaySoft/StaySoft Desktop.png';
+import p5Mob1 from '../assets/StaySoft/Mobile1.png';
+import p5Mob2 from '../assets/StaySoft/Mobile2.png';
+import p5Mob3 from '../assets/StaySoft/Mobile3.png';
 // --- DATA (UPDATED WITH DESIGN-FOCUSED FEATURES) ---
 const projectsData = [
   {
@@ -124,9 +123,9 @@ const projectsData = [
   },
   {
     id: 5,
-    title: "Cartzilla",
-    introHeading: "Cartzilla: Crafting Digital Spaces for Modern Living.",
-    description: "Cartzilla is a premium furniture and home decor storefront designed to simplify the journey from inspiration to home styling. The interface focuses on high-fidelity imagery and product storytelling, allowing users to experience the craftsmanship of each piece digitally.",
+    title: "Stay Soft",
+    introHeading: "Stay Soft: Crafting Digital Spaces for Modern Living.",
+    description: "Stay Soft is a premium furniture and home decor storefront designed to simplify the journey from inspiration to home styling. The interface focuses on high-fidelity imagery and product storytelling, allowing users to experience the craftsmanship of each piece digitally.",
     subDescription: "The design prioritizes 'Spatial Experience'—ensuring that every furniture piece feels tangible. Through a minimalist layout, refined typography, and intuitive filtering by room or material, I focused on creating a frictionless path to purchase while maintaining a sophisticated brand identity.",
     // Updated Features for Furniture E-commerce
     features: [
@@ -146,7 +145,7 @@ const projectsData = [
     mobileImage1: p5Mob1,
     mobileImage2: p5Mob2,
     mobileImage3: p5Mob3
-  },
+},
 ];
 
 const ProjectDetails = () => {
