@@ -101,6 +101,16 @@ body {
 .greeting {
   font-size: 3rem;
   font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  line-height: 1.2;
+  color: #ffffff;
+  /* Fallback color */
+}
+
+/* Apply gradient only to text, not emoji */
+.greeting {
   background: linear-gradient(90deg,
       #00d4ff,
       #0088ff,
@@ -112,11 +122,16 @@ body {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: gradientShift 4s ease-in-out infinite;
-  display: flex;
-  align-items: center;
-  /* Vertical center alignment */
-  gap: 15px;
-  line-height: 1.2;
+}
+
+/* Emoji ko gradient se exclude karo */
+.hand-icon {
+  background: none !important;
+  -webkit-text-fill-color: initial !important;
+  animation: wave 2.5s infinite;
+  display: inline-block;
+  transform-origin: 70% 70%;
+  min-width: 50px;
 }
 
 @keyframes gradientShift {
@@ -131,13 +146,7 @@ body {
   }
 }
 
-.hand-icon {
-  animation: wave 2.5s infinite;
-  display: inline-block;
-  transform-origin: 70% 70%;
-  min-width: 50px;
-  /* Icon ko shrink hone se rokega */
-}
+
 
 @keyframes wave {
   0% {

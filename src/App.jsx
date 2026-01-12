@@ -18,42 +18,49 @@ const FooterWrapper = () => {
 
 function App() {
   useEffect(() => {
-    // ===== CUSTOM CURSOR =====
-    const cursor = document.createElement('div');
-    cursor.id = 'custom-cursor';
-    const cursorDot = document.createElement('div');
-    cursorDot.id = 'cursor-dot';
-    document.body.appendChild(cursor);
-    document.body.appendChild(cursorDot);
+    // ===== CUSTOM CURSOR (Desktop Only) =====
+    // Check if device has fine pointer (mouse) - skip on touch devices
+    const isTouchDevice = !window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-    let mouseX = 0, mouseY = 0;
-    let cursorX = 0, cursorY = 0;
-    let dotX = 0, dotY = 0;
+    let cursor, cursorDot, animationId;
 
-    const moveCursor = (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-    };
+    if (!isTouchDevice) {
+      cursor = document.createElement('div');
+      cursor.id = 'custom-cursor';
+      cursorDot = document.createElement('div');
+      cursorDot.id = 'cursor-dot';
+      document.body.appendChild(cursor);
+      document.body.appendChild(cursorDot);
 
-    const animate = () => {
-      // Smooth follow effect
-      cursorX += (mouseX - cursorX) * 0.2;
-      cursorY += (mouseY - cursorY) * 0.2;
-      dotX += (mouseX - dotX) * 0.4;
-      dotY += (mouseY - dotY) * 0.4;
+      let mouseX = 0, mouseY = 0;
+      let cursorX = 0, cursorY = 0;
+      let dotX = 0, dotY = 0;
 
-      cursor.style.left = cursorX + 'px';
-      cursor.style.top = cursorY + 'px';
-      cursorDot.style.left = dotX + 'px';
-      cursorDot.style.top = dotY + 'px';
+      const moveCursor = (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+      };
 
-      requestAnimationFrame(animate);
-    };
+      const animate = () => {
+        // Smooth follow effect
+        cursorX += (mouseX - cursorX) * 0.2;
+        cursorY += (mouseY - cursorY) * 0.2;
+        dotX += (mouseX - dotX) * 0.4;
+        dotY += (mouseY - dotY) * 0.4;
 
-    document.addEventListener('mousemove', moveCursor);
-    document.addEventListener('mousedown', () => cursor.classList.add('click'));
-    document.addEventListener('mouseup', () => cursor.classList.remove('click'));
-    animate();
+        cursor.style.left = cursorX + 'px';
+        cursor.style.top = cursorY + 'px';
+        cursorDot.style.left = dotX + 'px';
+        cursorDot.style.top = dotY + 'px';
+
+        animationId = requestAnimationFrame(animate);
+      };
+
+      document.addEventListener('mousemove', moveCursor);
+      document.addEventListener('mousedown', () => cursor.classList.add('click'));
+      document.addEventListener('mouseup', () => cursor.classList.remove('click'));
+      animate();
+    }
 
     // ===== SCROLL PROGRESS BAR =====
     const progressBar = document.createElement('div');
@@ -71,10 +78,10 @@ function App() {
 
     // Cleanup
     return () => {
-      document.removeEventListener('mousemove', moveCursor);
+      if (animationId) cancelAnimationFrame(animationId);
       window.removeEventListener('scroll', updateProgress);
-      if (cursor.parentNode) cursor.parentNode.removeChild(cursor);
-      if (cursorDot.parentNode) cursorDot.parentNode.removeChild(cursorDot);
+      if (cursor && cursor.parentNode) cursor.parentNode.removeChild(cursor);
+      if (cursorDot && cursorDot.parentNode) cursorDot.parentNode.removeChild(cursorDot);
       if (progressBar.parentNode) progressBar.parentNode.removeChild(progressBar);
     };
   }, []);
