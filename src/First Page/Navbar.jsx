@@ -1,44 +1,58 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X } from 'lucide-react';
-import { useLocation, Link } from 'react-router-dom'; 
-import imglogo from '../assets/Logo Yash.png'; 
+import { useLocation, Link } from 'react-router-dom';
+import imglogo from '../assets/Logo Yash.png';
 import '../Style/Navbar.css';
 
-const Navbar = () => { 
+const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const location = useLocation(); 
+  const location = useLocation();
+  const menuRef = useRef(null);
 
   const toggleMenu = () => {
     setIsOpen(!isOpen);
   };
 
-  // ✅ Scroll to Top Function
+  // Close menu on outside click
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (menuRef.current && !menuRef.current.contains(event.target) && isOpen) {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [isOpen]);
+
+  // Scroll to Top Function
   const handleScrollToTop = () => {
-    window.scrollTo(0, 0); // Yeh page ko turant upar bhej dega
-    setIsOpen(false); // Mobile menu bhi band kar dega
+    window.scrollTo(0, 0);
+    setIsOpen(false);
   };
 
   const isHomePage = location.pathname === '/';
 
-  const navLinks = isHomePage 
+
+
+  const navLinks = isHomePage
     ? [
-        { name: 'About', href: '#about', type: 'scroll' },
-        { name: 'Tools', href: '#tools', type: 'scroll' },
-        { name: 'Projects', href: '#projects', type: 'scroll' },
-        { name: 'Contact', href: '#contact', type: 'scroll' },
-      ]
+      { name: 'About', href: '#about', type: 'scroll' },
+      { name: 'Tools', href: '#tools', type: 'scroll' },
+      { name: 'Projects', href: '#projects', type: 'scroll' },
+      { name: 'Contact', href: '#contact', type: 'scroll' },
+    ]
     : [
-        { name: 'Home', href: '/', type: 'route' } 
-      ];
+      { name: 'Home', href: '/', type: 'route' }
+    ];
 
   return (
     <>
-      <nav className="navbar">
+      <nav className="navbar" ref={menuRef}>
         <div className="container">
           <div className="nav-content">
 
-            {/* Logo Click karne par bhi top par jaana chahiye */}
-            <Link to="/" className="logo" onClick={handleScrollToTop}> 
+            <Link to="/" className="logo" onClick={handleScrollToTop}>
               <img
                 src={imglogo}
                 alt="Brand Logo"
@@ -50,12 +64,11 @@ const Navbar = () => {
             <div className="desktop-menu">
               {navLinks.map((link) => (
                 link.type === 'route' ? (
-                  // ✅ FIX 1: Desktop Menu me onClick add kiya
-                  <Link 
-                    key={link.name} 
-                    to={link.href} 
+                  <Link
+                    key={link.name}
+                    to={link.href}
                     className="nav-link"
-                    onClick={() => window.scrollTo(0, 0)} // Click karte hi top par
+                    onClick={() => window.scrollTo(0, 0)}
                   >
                     {link.name}
                   </Link>
@@ -76,14 +89,14 @@ const Navbar = () => {
 
         {/* Mobile Dropdown */}
         <div className={`mobile-menu ${isOpen ? 'open' : ''}`}>
-          {navLinks.map((link) => (
+          {navLinks.map((link, index) => (
             link.type === 'route' ? (
-              // ✅ FIX 2: Mobile Menu me bhi function call kiya
               <Link
                 key={link.name}
                 to={link.href}
                 className="mobile-link"
-                onClick={handleScrollToTop} 
+                onClick={handleScrollToTop}
+                style={{ animationDelay: `${index * 0.1}s` }}
               >
                 {link.name}
               </Link>
@@ -93,6 +106,7 @@ const Navbar = () => {
                 href={link.href}
                 className="mobile-link"
                 onClick={() => setIsOpen(false)}
+                style={{ animationDelay: `${index * 0.1}s` }}
               >
                 {link.name}
               </a>
