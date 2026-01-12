@@ -18,8 +18,16 @@ html {
 /* ===== CUSTOM CURSOR (Desktop Only) ===== */
 /* Only apply custom cursor on desktop devices */
 @media (hover: hover) and (pointer: fine) {
-    * {
-        cursor: none;
+
+    *,
+    *::before,
+    *::after,
+    a,
+    button,
+    input,
+    select,
+    textarea {
+        cursor: none !important;
     }
 
     #custom-cursor {
