@@ -31,7 +31,6 @@ html {
         pointer-events: none;
         z-index: 99999;
         transition: transform 0.15s ease, opacity 0.15s ease;
-        mix-blend-mode: difference;
     }
 
     #cursor-dot {
