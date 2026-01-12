@@ -1,27 +1,112 @@
- body {
-            font-family: 'Poppins', sans-serif;
-            
-            /* --- UPDATED BRIGHTER BACKGROUND START --- */
-            /* Base color: Thoda sa off-white/blue tint */
-            background-color: #000000;
-            
-            /* Ab opacity ko 0.08 se badhakar 0.25 (25%) kar diya hai aur 3 colors mix kiye hain */
-            background-image: 
-                /* Top Left - Blue */
-                radial-gradient(circle at 10% 20%, rgba(0, 136, 255, 0.404) 0%, transparent 40%),
-                
-                /* Bottom Right - Cyan/Blue Mix */
-                radial-gradient(circle at 90% 80%, rgba(0, 180, 255, 0.25) 0%, transparent 40%),
-                
-                /* Center/Top-Right - Soft Purple hint for uniqueness (Theme ke sath match karega) */
-                radial-gradient(circle at 70% 10%, rgba(100, 100, 255, 0.15) 0%, transparent 40%);
-                
-            background-attachment: fixed; /* Background fix rahega */
-            background-size: 100% 100%; /* Poora cover karega */
-            /* --- UPDATED BRIGHTER BACKGROUND END --- */
+/* ===== SCROLL BEHAVIOR ===== */
+html {
+    scroll-behavior: smooth;
+}
 
-            color: #ffffff;
-            overflow-x: hidden;
-            font-size: 16px;
-            line-height: 1.6;
-        }
+/* ===== SCROLL PROGRESS BAR ===== */
+#scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #00d4ff, #0088ff, #7c3aed, #ec4899);
+    z-index: 9999;
+    transition: width 0.1s ease;
+    box-shadow: 0 0 10px rgba(0, 200, 255, 0.6);
+}
+
+/* ===== CUSTOM CURSOR ===== */
+* {
+    cursor: none;
+}
+
+#custom-cursor {
+    position: fixed;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #00d4ff;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99999;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+    mix-blend-mode: difference;
+}
+
+#cursor-dot {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: #00d4ff;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99999;
+    box-shadow: 0 0 10px rgba(0, 200, 255, 0.8);
+}
+
+#custom-cursor.click {
+    transform: scale(0.8);
+}
+
+/* ===== BODY & BACKGROUND ===== */
+body {
+    font-family: 'Poppins', sans-serif;
+
+    /* Base dark background */
+    background-color: #000000;
+
+    /* Animated gradient overlay */
+    background-image:
+        /* Top Left - Blue */
+        radial-gradient(circle at 10% 20%, rgba(0, 136, 255, 0.404) 0%, transparent 40%),
+
+        /* Bottom Right - Cyan/Blue Mix */
+        radial-gradient(circle at 90% 80%, rgba(0, 180, 255, 0.25) 0%, transparent 40%),
+
+        /* Center/Top-Right - Soft Purple hint */
+        radial-gradient(circle at 70% 10%, rgba(100, 100, 255, 0.15) 0%, transparent 40%);
+
+    background-attachment: fixed;
+    background-size: 100% 100%;
+
+    /* Particle grid overlay */
+    position: relative;
+    overflow-x: hidden;
+
+    color: #ffffff;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* ===== ANIMATED PARTICLE GRID ===== */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        repeating-linear-gradient(0deg,
+            transparent,
+            transparent 50px,
+            rgba(0, 200, 255, 0.03) 50px,
+            rgba(0, 200, 255, 0.03) 51px),
+        repeating-linear-gradient(90deg,
+            transparent,
+            transparent 50px,
+            rgba(0, 200, 255, 0.03) 50px,
+            rgba(0, 200, 255, 0.03) 51px);
+    pointer-events: none;
+    z-index: 0;
+    animation: gridFloat 20s linear infinite;
+}
+
+@keyframes gridFloat {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    100% {
+        transform: translate(50px, 50px);
+    }
+}
