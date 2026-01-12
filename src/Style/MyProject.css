@@ -23,13 +23,15 @@
     color: #ffffff;
     font-weight: 700;
     opacity: 0;
-    transform: translateY(-30px);
+    transform: translateY(30px);
+    /* Neeche se upar */
 }
 
 @keyframes fadeInDown {
     from {
         opacity: 0;
-        transform: translateY(-30px);
+        transform: translateY(30px);
+        /* Neeche se start */
     }
 
     to {
