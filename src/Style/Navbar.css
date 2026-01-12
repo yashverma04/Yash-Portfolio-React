@@ -145,7 +145,7 @@ html {
 .mobile-toggle:hover {
   border-color: #00d4ff;
   background: rgba(0, 136, 255, 0.2);
-  transform: scale(1.1) rotate(90deg);
+  transform: scale(1.1);
   box-shadow: 0 6px 20px rgba(0, 200, 255, 0.4),
     0 0 20px rgba(0, 200, 255, 0.3),
     inset 0 0 10px rgba(0, 200, 255, 0.2);
