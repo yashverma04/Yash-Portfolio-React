@@ -1,5 +1,6 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { ChevronUp } from 'lucide-react';
 
 // Existing imports
 import Navbar from './First Page/Navbar';
@@ -17,6 +18,8 @@ const FooterWrapper = () => {
 };
 
 function App() {
+  const [showScrollTop, setShowScrollTop] = useState(false);
+
   useEffect(() => {
     // ===== CUSTOM CURSOR (Desktop Only) =====
     // Check if device has fine pointer (mouse) - skip on touch devices
@@ -62,29 +65,39 @@ function App() {
       animate();
     }
 
-    // ===== SCROLL PROGRESS BAR =====
+    // ===== SCROLL PROGRESS BAR & SCROLL TO TOP BUTTON =====
     const progressBar = document.createElement('div');
     progressBar.id = 'scroll-progress';
     document.body.appendChild(progressBar);
 
-    const updateProgress = () => {
+    const handleScroll = () => {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const scrollPercent = (scrollTop / docHeight) * 100;
       progressBar.style.width = scrollPercent + '%';
+
+      // Show scroll-to-top button after 300px
+      setShowScrollTop(scrollTop > 300);
     };
 
-    window.addEventListener('scroll', updateProgress);
+    window.addEventListener('scroll', handleScroll);
 
     // Cleanup
     return () => {
       if (animationId) cancelAnimationFrame(animationId);
-      window.removeEventListener('scroll', updateProgress);
+      window.removeEventListener('scroll', handleScroll);
       if (cursor && cursor.parentNode) cursor.parentNode.removeChild(cursor);
       if (cursorDot && cursorDot.parentNode) cursorDot.parentNode.removeChild(cursorDot);
       if (progressBar.parentNode) progressBar.parentNode.removeChild(progressBar);
     };
   }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  };
 
   return (
     <Router>
@@ -114,6 +127,15 @@ function App() {
         </Routes>
 
         <FooterWrapper />
+
+        {/* Scroll to Top Button */}
+        <button
+          className={`scroll-to-top ${showScrollTop ? 'show' : ''}`}
+          onClick={scrollToTop}
+          aria-label="Scroll to top"
+        >
+          <ChevronUp size={24} />
+        </button>
 
       </div>
     </Router>
