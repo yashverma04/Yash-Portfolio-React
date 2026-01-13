@@ -9,16 +9,18 @@
 .page-wrapper {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end; /* Push footer to bottom */
+  justify-content: flex-end;
+  /* Push footer to bottom */
   color: white;
 }
 
 /* --- Footer Container --- */
 .footer-section {
   position: relative;
-  background-color: #080808; 
+  background-color: #080808;
   padding: 60px 20px 20px 20px;
-  overflow: hidden; /* Important: Keeps the moving blob inside */
+  overflow: hidden;
+  /* Important: Keeps the moving blob inside */
   border-top: 1px solid #1a1a1a;
 }
 
@@ -27,12 +29,14 @@
   position: absolute;
   width: 300px;
   height: 300px;
-  background: #007bff; /* Bright Blue */
+  background: #007bff;
+  /* Bright Blue */
   border-radius: 50%;
-  filter: blur(100px); 
+  filter: blur(100px);
   opacity: 0.5;
-  z-index: 0; /* Behind the text */
-  
+  z-index: 0;
+  /* Behind the text */
+
   /* Animation Property */
   animation: floatAround 15s infinite alternate ease-in-out;
 }
@@ -44,16 +48,19 @@
     right: -50px;
     transform: scale(1);
   }
+
   33% {
     bottom: 50px;
     right: 20%;
     transform: scale(1.2);
   }
+
   66% {
     bottom: -20px;
     right: 40%;
     transform: scale(0.9);
   }
+
   100% {
     bottom: 30px;
     right: 10%;
@@ -66,12 +73,13 @@
   max-width: 1200px;
   margin: 0 auto;
   position: relative;
-  z-index: 1; /* Puts text ABOVE the blue blob */
+  z-index: 1;
+  /* Puts text ABOVE the blue blob */
 }
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 250px auto; 
+  grid-template-columns: 250px auto;
   gap: 80px;
   margin-bottom: 50px;
   justify-content: start;
@@ -95,18 +103,23 @@ h3 {
 }
 
 .footer-links a {
-  color: #a1a1aa; /* Light gray */
+  color: #a1a1aa;
+  /* Light gray */
   text-decoration: none;
   font-size: 16px;
-  
+
   /* New properties for sliding effect */
-  display: inline-block; /* Required for transform to work */
-  transition: all 0.3s ease; /* Smooth transition for color and movement */
+  display: inline-block;
+  /* Required for transform to work */
+  transition: all 0.3s ease;
+  /* Smooth transition for color and movement */
 }
 
 .footer-links a:hover {
-  color: #007bff; /* Blue on hover */
-  transform: translateX(10px); /* Slide 10px to the right */
+  color: #007bff;
+  /* Blue on hover */
+  transform: translateX(10px);
+  /* Slide 10px to the right */
 }
 
 /* --- Contact Section --- */
@@ -154,7 +167,8 @@ h3 {
   cursor: pointer;
   transition: all 0.3s ease;
   font-size: 20px;
-  text-decoration: none; /* Underline hatane ke liye */ 
+  text-decoration: none;
+  /* Underline hatane ke liye */
 }
 
 .social-btn:hover {
@@ -189,10 +203,17 @@ h3 {
   /* --- YAHAN CHANGE KIYA HAI --- */
   /* Ye code bottom bar ko mobile me center layega */
   .bottom-bar {
-    flex-direction: column;    /* Items ko upar-niche karta hai */
-    justify-content: center;   /* Center me lata hai */
-    align-items: center;       /* Horizontal center alignment */
-    text-align: center;        /* Text ko center align karta hai */
-    gap: 15px;                 /* Items ke beech me thoda gap deta hai */
+    flex-direction: column;
+    /* Items ko upar-niche karta hai */
+    justify-content: center;
+    /* Center me lata hai */
+    align-items: center;
+    /* Horizontal center alignment */
+    text-align: center;
+    /* Text ko center align karta hai */
+    gap: 15px;
+    /* Items ke beech me thoda gap deta hai */
+    font-size: 12px;
+    /* Mobile par font size chhota */
   }
 }
