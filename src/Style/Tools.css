@@ -120,11 +120,13 @@
 
 /* Hover Effects - Only for Card */
 .tool-card:hover {
-    /* Updated Box Shadow */
-    box-shadow: 0 8px 30px rgba(0, 136, 255, 0.4);
+    /* Cyan Glow Effect - Matching About section */
+    border-color: #00d4ff;
+    box-shadow: 0 20px 60px rgba(0, 200, 255, 0.5),
+        0 0 40px rgba(0, 200, 255, 0.4);
     transform: translateY(-8px);
     /* Moves card up */
-
+    background-color: rgba(255, 255, 255, 0.1);
 }
 
 /* Icon wrapper - No transition or hover effect anymore */

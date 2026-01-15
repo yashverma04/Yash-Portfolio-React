@@ -35,7 +35,7 @@ const featuredProjects = [
   {
     id: 'f2',
     title: "SMART BOT AI",
-    description: "Smart Bot AI is an intelligent, conversational software agent powered by artificial intelligence (AI) and natural language processing (NLP) technologies. It is designed to understand user queries, provide accurate responses, and automate interactions in real-time across web, mobile, or enterprise platforms.",
+    description: " is an intelligent, conversational software agent powered by artificial intelligence (AI) and natural language processing (NLP) technologies. It is designed to understand user queries, provide accurate responses, and automate interactions in real-time across web, mobile, or enterprise platforms.",
     imageUrl: SmartBoatAiMobile,
     highlightColor: "#0088ff"
   },
@@ -143,9 +143,8 @@ export const MyProject = () => {
                Index 0 (MyCableTV) aur Index 2 (Foodie) -> Left slide ('feature-left')
                Index 1 (SmartBot AI) -> Right slide ('feature-right')
             */
-            className={`feature-row ${featuresVisible[index] ? 'visible' : ''} ${
-              index % 2 === 0 ? 'feature-left' : 'feature-right'
-            }`}
+            className={`feature-row ${featuresVisible[index] ? 'visible' : ''} ${index % 2 === 0 ? 'feature-left' : 'feature-right'
+              }`}
           >
             {/* Number Circle Marker */}
             <div className="feature-number">
@@ -163,7 +162,7 @@ export const MyProject = () => {
             <div className="feature-content">
               <h2 className="feature-title">{feature.title}</h2>
               <p className="feature-desc">
-                <span className="brand-highlight">{feature.title}</span> 
+                <span className="brand-highlight">{feature.title}</span>
                 {feature.description.replace(feature.title, '')}
               </p>
             </div>
