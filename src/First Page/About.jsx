@@ -14,10 +14,10 @@ export default function About() {
     const calculateExperience = () => {
         const startDate = new Date('2024-09-01'); // Aapki joining date
         const today = new Date();
-        
+
         // Mahino ka fark nikalne ke liye
         const totalMonths = (today.getFullYear() - startDate.getFullYear()) * 12 + (today.getMonth() - startDate.getMonth());
-        
+
         // Isse 1.3, 1.4 jaisa format milega
         const years = (totalMonths / 12).toFixed(1);
         return years;
@@ -104,11 +104,19 @@ export default function About() {
 
                     {/* Right Side: Image */}
                     <div ref={imageSectionRef} className={`image-section ${imageVisible ? 'visible' : ''}`}>
-                        <img
-                            src={Profile}
-                            alt="Yash Profile"
-                            className="profile-img"
-                        />
+                        <div className="image-container">
+                            <img
+                                src={Profile}
+                                alt="Yash Profile"
+                                className="profile-img"
+                            />
+                            <div className="floating-badge">
+                                <p className="badge-number">
+                                    {experienceYears} <span className="years-label">YEARS</span>
+                                </p>
+                                <p className="badge-text">of experience</p>
+                            </div>
+                        </div>
                     </div>
 
                 </div>

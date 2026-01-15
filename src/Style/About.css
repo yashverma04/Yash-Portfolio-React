@@ -269,6 +269,11 @@ body {
   transform: translateX(50px);
 }
 
+.image-container {
+  position: relative;
+  display: inline-block;
+}
+
 @keyframes slideInRight {
   from {
     opacity: 0;
@@ -306,7 +311,63 @@ body {
     inset 0 0 20px rgba(0, 136, 255, 0.2);
 }
 
+/* FLOATING BADGE */
+.floating-badge {
+  position: absolute;
+  bottom: -40px;
+  left: -40px;
+  background: rgb(0 0 0 / 70%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  padding: 14px 35px;
+  border-radius: 18px;
+  z-index: 20;
+  animation: float 4s infinite ease-in-out;
+  box-shadow: 0 10px 30px rgba(0, 136, 255, 0.2);
+  transition: all 0.3s ease;
+}
 
+.floating-badge:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0, 136, 255, 0.4);
+  border-color: rgba(59, 130, 246, 0.5);
+}
+
+.badge-number {
+  font-size: 40px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1;
+  text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+}
+
+.years-label {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.badge-text {
+  font-size: 16px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 8px 0 0 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+}
 
 /* =========================================
    MOBILE RESPONSIVE UPDATES
@@ -378,5 +439,41 @@ body {
     /* PC par 0.95rem tha, Mobile par chota kiya */
     padding: 10px 20px;
     /* Button ka box size bhi thoda compact kiya */
+  }
+
+  /* Floating Badge Mobile Adjustments */
+  .floating-badge {
+    top: auto;
+    bottom: -15px;
+    left: auto;
+    right: -10px;
+    transform: none;
+    padding: 10px 20px;
+    border-radius: 12px;
+  }
+
+  .badge-number {
+    font-size: 18px;
+  }
+
+  .years-label {
+    font-size: 10px;
+  }
+
+  .badge-text {
+    font-size: 10px;
+    margin: 4px 0 0 0;
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+
+    50% {
+      transform: translateY(-8px);
+    }
   }
 }
