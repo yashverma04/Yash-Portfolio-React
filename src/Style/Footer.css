@@ -181,7 +181,7 @@ h3 {
 
 /* --- Bottom Bar (Desktop Default) --- */
 .bottom-bar {
-  border-top: 1px solid #1f1f1f;
+  position: relative;
   padding-top: 25px;
   display: flex;
   justify-content: space-between;
@@ -189,6 +189,24 @@ h3 {
   color: #ffffff;
   font-size: 14px;
   font-weight: 600;
+}
+
+/* Gradient Glow Border Top */
+.bottom-bar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg,
+      transparent,
+      #00d4ff 20%,
+      #0088ff 50%,
+      #00d4ff 80%,
+      transparent);
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.5),
+    0 0 20px rgba(0, 136, 255, 0.3);
 }
 
 /* =========================================
