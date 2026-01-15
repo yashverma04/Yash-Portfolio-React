@@ -163,7 +163,7 @@ h3 {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #a1a1aa;
+  color: #ffffff;
   cursor: pointer;
   transition: all 0.3s ease;
   font-size: 20px;
@@ -186,7 +186,7 @@ h3 {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  color: #71717a;
+  color: #ffffff;
   font-size: 14px;
   font-weight: 600;
 }
