@@ -269,9 +269,24 @@ body {
   transform: translateX(50px);
 }
 
+.image-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
 .image-container {
   position: relative;
   display: inline-block;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  will-change: transform;
+}
+
+.image-container:hover .profile-img {
+  border-color: #00d4ff;
+  box-shadow: 0 20px 60px rgba(0, 200, 255, 0.5),
+    0 0 40px rgba(0, 200, 255, 0.4),
+    inset 0 0 20px rgba(0, 136, 255, 0.2);
 }
 
 @keyframes slideInRight {
@@ -299,16 +314,10 @@ body {
   box-shadow: 0 10px 40px rgba(0, 136, 255, 0.3),
     0 0 20px rgba(0, 200, 255, 0.2);
   display: block;
-  transition: all 0.5s ease;
+  transition: all 0.3s ease;
   background: linear-gradient(145deg, rgba(0, 136, 255, 0.1), transparent);
-}
-
-.profile-img:hover {
-  transform: perspective(1000px) rotateY(5deg) rotateX(5deg) scale(1.05);
-  border-color: #00d4ff;
-  box-shadow: 0 20px 60px rgba(0, 200, 255, 0.5),
-    0 0 40px rgba(0, 200, 255, 0.4),
-    inset 0 0 20px rgba(0, 136, 255, 0.2);
+  position: relative;
+  z-index: 1;
 }
 
 /* FLOATING BADGE */
@@ -322,10 +331,11 @@ body {
   border: 1px solid rgba(59, 130, 246, 0.2);
   padding: 14px 35px;
   border-radius: 18px;
-  z-index: 20;
+  z-index: 50;
   animation: float 4s infinite ease-in-out;
   box-shadow: 0 10px 30px rgba(0, 136, 255, 0.2);
   transition: all 0.3s ease;
+  transform: translateZ(50px);
 }
 
 .floating-badge:hover {
@@ -444,9 +454,9 @@ body {
   /* Floating Badge Mobile Adjustments */
   .floating-badge {
     top: auto;
-    bottom: -15px;
+    bottom: -30px;
     left: auto;
-    right: -10px;
+    right: 30px;
     transform: none;
     padding: 10px 20px;
     border-radius: 12px;

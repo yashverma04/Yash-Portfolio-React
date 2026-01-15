@@ -7,8 +7,10 @@ import myResume from '../assets/Resume/Resume.pdf';
 export default function About() {
     const textSectionRef = useRef(null);
     const imageSectionRef = useRef(null);
+    const imageContainerRef = useRef(null);
     const [textVisible, setTextVisible] = useState(false);
     const [imageVisible, setImageVisible] = useState(false);
+    const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
     // --- Dynamic Experience Calculation ---
     const calculateExperience = () => {
@@ -25,6 +27,33 @@ export default function About() {
 
     const experienceYears = calculateExperience();
     // --------------------------------------
+
+    // --- 3D Parallax Tilt Effect ---
+    const handleMouseMove = (e) => {
+        if (!imageContainerRef.current) return;
+
+        const card = imageContainerRef.current;
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX = ((y - centerY) / centerY) * -10; // -10 to 10 degrees
+        const rotateY = ((x - centerX) / centerX) * 10;  // -10 to 10 degrees
+
+        setTilt({ x: rotateX, y: rotateY });
+    };
+
+    const handleMouseLeave = () => {
+        setTilt({ x: 0, y: 0 });
+    };
+
+    const handleMouseEnter = () => {
+        // Optional: can add entry animation here if needed
+    };
+    // ---------------------------------
 
     useEffect(() => {
         const observer = new IntersectionObserver(
@@ -104,12 +133,24 @@ export default function About() {
 
                     {/* Right Side: Image */}
                     <div ref={imageSectionRef} className={`image-section ${imageVisible ? 'visible' : ''}`}>
-                        <div className="image-container">
-                            <img
-                                src={Profile}
-                                alt="Yash Profile"
-                                className="profile-img"
-                            />
+                        <div className="image-wrapper">
+                            <div
+                                ref={imageContainerRef}
+                                className="image-container"
+                                onMouseMove={handleMouseMove}
+                                onMouseLeave={handleMouseLeave}
+                                onMouseEnter={handleMouseEnter}
+                                style={{
+                                    transform: `perspective(1000px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) scale3d(1, 1, 1)`,
+                                    transition: 'transform 0.1s ease-out'
+                                }}
+                            >
+                                <img
+                                    src={Profile}
+                                    alt="Yash Profile"
+                                    className="profile-img"
+                                />
+                            </div>
                             <div className="floating-badge">
                                 <p className="badge-number">
                                     {experienceYears} <span className="years-label">YEARS</span>

@@ -260,6 +260,17 @@ html {
 }
 
 /* Media Queries */
+/* Mobile-specific fixes */
+@media (max-width: 767px) {
+  .navbar {
+    height: 70px;
+  }
+
+  .navbar.scrolled {
+    height: 70px;
+  }
+}
+
 @media (min-width: 768px) {
   .desktop-menu {
     display: flex;
