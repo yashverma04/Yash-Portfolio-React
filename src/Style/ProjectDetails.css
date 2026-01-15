@@ -79,12 +79,17 @@ html {
 
 /* BOLD HEADING STYLE */
 .intro-heading {
-  font-size: 22px;       /* Size increase kiya */
-  font-weight: 700;      /* Bold kiya */
-  color: #ffffff;        /* Dark color */
-  margin-bottom: 15px;   /* Niche wale text se thoda gap */
+  font-size: 22px;
+  /* Size increase kiya */
+  font-weight: 700;
+  /* Bold kiya */
+  color: #ffffff;
+  /* Dark color */
+  margin-bottom: 15px;
+  /* Niche wale text se thoda gap */
   line-height: 1.4;
-  margin-top: 20px;      /* Title se thoda gap */
+  margin-top: 20px;
+  /* Title se thoda gap */
 }
 
 .project-desc {
@@ -233,9 +238,12 @@ html {
 
 /* UPDATED: Flexbox for Centering Items */
 .color-row {
-  display: flex;             /* Changed from Grid to Flex */
-  flex-wrap: wrap;           /* Allows wrapping if many colors */
-  justify-content: center;   /* Centers items perfectly */
+  display: flex;
+  /* Changed from Grid to Flex */
+  flex-wrap: wrap;
+  /* Allows wrapping if many colors */
+  justify-content: center;
+  /* Centers items perfectly */
   gap: 25px;
   width: 100%;
 }
@@ -253,7 +261,7 @@ html {
   border-radius: 50%;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
   transition: transform 0.3s ease;
-  border: 1px solid rgba(0,0,0,0.05);
+  border: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 .color-item:hover .color-circle {
@@ -281,7 +289,7 @@ html {
 .visual-title-wrapper {
   display: flex;
   flex-direction: column;
-  align-items: flex-start; 
+  align-items: flex-start;
   margin-bottom: 40px;
 }
 
@@ -321,37 +329,42 @@ html {
 }
 
 .mobile-img {
-  width: 100%;            
-  max-width: 300px;       
-  height: auto;           
-  border-radius: 12px;    
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  border-radius: 12px;
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
-  object-fit: contain;    
-  display: block;         
+  object-fit: contain;
+  display: block;
 }
 
 .mobile-gallery-row {
   display: flex;
   justify-content: center;
-  gap: 30px;              
+  gap: 30px;
   flex-wrap: wrap;
-  align-items: flex-start; 
+  align-items: flex-start;
 }
 
 /* =========================================
    MOBILE RESPONSIVE (UPDATED)
    ========================================= */
 @media (max-width: 768px) {
+
   /* --- NEW: Feature Grid Single Column Fix --- */
   .feature-grid {
-    grid-template-columns: 1fr; /* Isse items ek ke niche ek aayenge */
-    gap: 12px;                  /* Items ke beech thoda vertical space */
+    grid-template-columns: 1fr;
+    /* Isse items ek ke niche ek aayenge */
+    gap: 12px;
+    /* Items ke beech thoda vertical space */
     padding: 0 5px;
   }
 
   .feature-item {
-    padding: 6px 0;             /* Side padding kam karke vertical alignment */
-    font-size: 15px;            /* Mobile par readability ke liye thoda bada font */
+    padding: 6px 0;
+    /* Side padding kam karke vertical alignment */
+    font-size: 15px;
+    /* Mobile par readability ke liye thoda bada font */
   }
 
   /* --- Baki Purana Code --- */
@@ -367,14 +380,14 @@ html {
 
   /* COLOR PALETTE - MOBILE ADJUSTMENTS */
   .color-row {
-    gap: 15px; 
+    gap: 15px;
   }
 
   .color-circle {
     width: 45px;
     height: 45px;
   }
-  
+
   .color-hex {
     font-size: 10px;
   }
@@ -382,6 +395,6 @@ html {
 
 @media (max-width: 600px) {
   .mobile-img {
-    width: 45%; 
+    width: 45%;
   }
 }
