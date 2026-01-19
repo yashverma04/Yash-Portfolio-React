@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Download } from 'lucide-react';
-import Profile from '../assets/Profile.jpg';
+import Profile from '../assets/Profile.png';
 import "../Style/About.css";
 import myResume from '../assets/Resume/Resume.pdf';
 
