@@ -1,0 +1,83 @@
+.loader-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #00070f;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.loader-container {
+    position: relative;
+    width: 60px;
+    height: 60px;
+}
+
+.outer-circle {
+    /* Center positioning */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+
+    background-color: #0088ff91;
+    border-radius: 50%;
+
+    /* box-shadow removed */
+    animation: fillUnfill 3s ease-in-out infinite;
+    /* Negative delay makes it start at 50% (Big) while inner starts at 0% (Small) */
+    animation-delay: -1.5s;
+}
+
+.inner-circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    background-color: #00d4ff;
+    border-radius: 50%;
+
+    /* box-shadow removed */
+    animation: fillUnfill 3s ease-in-out infinite;
+    z-index: 1;
+}
+
+.loader-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #ffffff;
+    font-size: 1.2rem;
+    font-weight: bold;
+    z-index: 2;
+    /* On top of circle */
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    font-family: 'Poppins', sans-serif;
+}
+
+@keyframes fillUnfill {
+    0% {
+        width: 0%;
+        height: 0%;
+        opacity: 0.3;
+    }
+
+    50% {
+        width: 100%;
+        height: 100%;
+        opacity: 0.8;
+    }
+
+    100% {
+        width: 0%;
+        height: 0%;
+        opacity: 0.3;
+    }
+}

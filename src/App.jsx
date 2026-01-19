@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { ChevronUp } from 'lucide-react';
+import { LoaderProvider } from './Context/LoaderContext';
 
 // Existing imports
 import Navbar from './First Page/Navbar';
@@ -100,45 +101,47 @@ function App() {
   };
 
   return (
-    <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-      <div>
-        <Navbar />
+    <LoaderProvider>
+      <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <div>
+          <Navbar />
 
-        <Routes>
-          {/* Route 1: Home Page */}
-          <Route path="/" element={
-            <>
-              <div id="about-section">
-                <About />
-              </div>
+          <Routes>
+            {/* Route 1: Home Page */}
+            <Route path="/" element={
+              <>
+                <div id="about-section">
+                  <About />
+                </div>
 
-              <div id="tools-section">
-                <Tools />
-              </div>
+                <div id="tools-section">
+                  <Tools />
+                </div>
 
-              <div id="project-section">
-                <MyProject />
-              </div>
-            </>
-          } />
+                <div id="project-section">
+                  <MyProject />
+                </div>
+              </>
+            } />
 
-          {/* Route 2: Project Details Page */}
-          <Route path="/project-details/:id" element={<ProjectDetails />} />
-        </Routes>
+            {/* Route 2: Project Details Page */}
+            <Route path="/project-details/:id" element={<ProjectDetails />} />
+          </Routes>
 
-        <FooterWrapper />
+          <FooterWrapper />
 
-        {/* Scroll to Top Button */}
-        <button
-          className={`scroll-to-top ${showScrollTop ? 'show' : ''}`}
-          onClick={scrollToTop}
-          aria-label="Scroll to top"
-        >
-          <ChevronUp size={24} />
-        </button>
+          {/* Scroll to Top Button */}
+          <button
+            className={`scroll-to-top ${showScrollTop ? 'show' : ''}`}
+            onClick={scrollToTop}
+            aria-label="Scroll to top"
+          >
+            <ChevronUp size={24} />
+          </button>
 
-      </div>
-    </Router>
+        </div>
+      </Router>
+    </LoaderProvider>
   )
 }
 

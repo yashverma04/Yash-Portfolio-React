@@ -3,6 +3,7 @@ import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import "../Style/ProjectDetails.css";
 import myButtonImage from '../assets/back.png';
+import { useLoader } from '../Context/LoaderContext';
 
 // --- IMPORTS ---
 import p1Dashboard from '../assets/Mycable Tv landing Page/Screen 1.png';
@@ -145,7 +146,7 @@ const projectsData = [
     mobileImage1: p5Mob1,
     mobileImage2: p5Mob2,
     mobileImage3: p5Mob3
-},
+  },
 ];
 
 const ProjectDetails = () => {
@@ -153,6 +154,7 @@ const ProjectDetails = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const project = projectsData.find((p) => p.id === parseInt(id));
+  const { triggerLoading } = useLoader();
 
   const [isLoaded, setIsLoaded] = useState(false);
 
@@ -201,7 +203,7 @@ const ProjectDetails = () => {
         <img
           src={myButtonImage}
           alt="Go Back"
-          onClick={() => navigate('/')}
+          onClick={() => triggerLoading(() => navigate('/'))}
           className="btn-back-img"
           style={{ cursor: 'pointer', width: '150px', marginTop: '20px' }}
         />
