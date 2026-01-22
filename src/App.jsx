@@ -21,7 +21,7 @@ const FooterWrapper = () => {
 function App() {
   const [showScrollTop, setShowScrollTop] = useState(false);
 
-  useEffect(() => {
+  useEffect(() => { 
     // ===== CUSTOM CURSOR (Desktop Only) =====
     // Check if device has fine pointer (mouse) - skip on touch devices
     const isTouchDevice = !window.matchMedia('(hover: hover) and (pointer: fine)').matches;
