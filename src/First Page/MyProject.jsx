@@ -20,7 +20,7 @@ import MyCableTV from '../assets/1.png';
 import SmartBoatAi from '../assets/2.png';
 import TravelProject from '../assets/3.png';
 import FDDIProject from '../assets/4.png';
-import StaySoftProject from '../assets/5.png'; 
+import StaySoftProject from '../assets/5Stay.png';
 import CoffeeTownProject from '../assets/6.png';
 import MyCableTVMobile from '../assets/MyCable Tv Mobile.png';
 import SmartBoatAiMobile from '../assets/Smart Boat Mobile.png';
