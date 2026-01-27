@@ -360,6 +360,10 @@ html {
     padding: 0 5px;
   }
 
+  .container-custom {
+    padding: 0 20px;
+  }
+
   .feature-item {
     padding: 6px 0;
     /* Side padding kam karke vertical alignment */
