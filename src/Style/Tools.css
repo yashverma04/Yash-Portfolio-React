@@ -5,7 +5,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 80px 40px;
+    padding: 80px 50px;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
@@ -44,7 +44,7 @@
     /* Mobile: 1 column */
     gap: 2rem;
     width: 100%;
-    max-width: 1200px;
+    max-width: 1400px;
 }
 
 /* Tablet Breakpoint */
@@ -152,4 +152,10 @@
     color: #ffffff;
     letter-spacing: 0.025em;
     margin: 0;
+}
+
+@media (max-width: 768px) {
+    .tools-section {
+        padding: 80px 20px;
+    }
 }

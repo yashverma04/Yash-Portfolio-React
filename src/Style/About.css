@@ -19,12 +19,12 @@ body {
   align-items: center;
   justify-content: center;
 
-  padding: 40px 20px;
+  padding: 40px 50px;
 }
 
 /* WRAPPER */
 .about-wrapper {
-  max-width: 1200px;
+  max-width: 1400px;
   width: 100%;
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
@@ -105,7 +105,7 @@ body {
   align-items: center;
   gap: 15px;
   line-height: 1.2;
-   padding: 2px 0;
+  padding: 2px 0;
   color: #ffffff;
   /* Fallback color */
 }
@@ -405,6 +405,10 @@ body {
   .text-section {
     align-items: center;
     /* Items ko center karo */
+  }
+
+  .About {
+    padding: 40px 20px;
   }
 
   /* Image Size Adjustment for Mobile */

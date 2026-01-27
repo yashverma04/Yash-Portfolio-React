@@ -13,9 +13,9 @@ html {
 }
 
 .container-custom {
-  max-width: 1100px;
+  max-width: 1400px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 50px;
 }
 
 /* Back Button */
@@ -317,7 +317,7 @@ html {
 .image-wrapper {
   display: flex;
   justify-content: center;
-  width: 100%;
+  width: auto;
 }
 
 .dashboard-img {

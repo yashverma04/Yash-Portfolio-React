@@ -7,9 +7,9 @@
 }
 
 .main-container {
-    max-width: 1200px;
+    max-width: 1400px;
     margin: 0 auto;
-    padding: 80px 20px;
+    padding: 80px 50px;
 }
 
 /* Header Styles */
@@ -292,6 +292,10 @@
     .features-container::before {
         left: 20px;
         transform: none;
+    }
+
+    .main-container {
+        padding: 80px 20px;
     }
 
     .feature-number {

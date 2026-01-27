@@ -7,7 +7,7 @@
 }
 
 .page-wrapper {
-  display: flex; 
+  display: flex;
   flex-direction: column;
   justify-content: flex-end;
   /* Push footer to bottom */
@@ -70,7 +70,7 @@
 
 /* --- Content Container --- */
 .container {
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
   position: relative;
   z-index: 1;
