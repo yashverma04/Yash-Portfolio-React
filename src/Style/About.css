@@ -24,7 +24,7 @@ body {
 
 /* WRAPPER */
 .about-wrapper {
-  max-width: 1400px;
+  max-width: 1200px;
   width: 100%;
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
