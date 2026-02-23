@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import { ChevronUp } from 'lucide-react';
 import { LoaderProvider } from './Context/LoaderContext';
 
@@ -10,6 +10,8 @@ import Tools from './First Page/Tools';
 import MyProject from './First Page/MyProject';
 import Footer from './First Page/Footer';
 import ProjectDetails from './First Page/ProjectDetails';
+import AdminPanel from './Admin/AdminPanel';
+import Login from './Admin/Login';
 
 // Footer Wrapper Component
 const FooterWrapper = () => {
@@ -18,10 +20,16 @@ const FooterWrapper = () => {
   return <Footer isProjectView={isProjectPage} />;
 };
 
+// Protected Route Component
+const ProtectedRoute = ({ children }) => {
+  const token = localStorage.getItem('adminToken');
+  return token ? children : <Navigate to="/login" replace />;
+};
+
 function App() {
   const [showScrollTop, setShowScrollTop] = useState(false);
 
-  useEffect(() => { 
+  useEffect(() => {
     // ===== CUSTOM CURSOR (Desktop Only) =====
     // Check if device has fine pointer (mouse) - skip on touch devices
     const isTouchDevice = !window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -126,6 +134,21 @@ function App() {
 
             {/* Route 2: Project Details Page */}
             <Route path="/project-details/:id" element={<ProjectDetails />} />
+
+            {/* Route 3: Admin Panel - Strict Protection */}
+            <Route
+              path="/admin"
+              element={
+                localStorage.getItem('adminToken') ? (
+                  <AdminPanel />
+                ) : (
+                  <Navigate to="/login" replace />
+                )
+              }
+            />
+
+            {/* Route 4: Login Page */}
+            <Route path="/login" element={<Login />} />
           </Routes>
 
           <FooterWrapper />
