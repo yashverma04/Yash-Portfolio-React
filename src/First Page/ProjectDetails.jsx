@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
-import { supabase } from '../supabaseClient';
 import { motion } from 'framer-motion';
 import "../Style/ProjectDetails.css";
 import myButtonImage from '../assets/back.png';
@@ -154,56 +153,25 @@ const ProjectDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const project = projectsData.find((p) => p.id === parseInt(id));
   const { triggerLoading } = useLoader();
 
-  const [project, setProject] = useState(null);
   const [isLoaded, setIsLoaded] = useState(false);
-  const [loadingProject, setLoadingProject] = useState(true);
 
   useEffect(() => {
-    const getProject = async () => {
-      setLoadingProject(true);
-      // Check if ID is a number (static) or string/uuid (dynamic)
-      const staticId = parseInt(id);
-      const staticProject = projectsData.find((p) => p.id === staticId);
-
-      if (staticProject) {
-        setProject(staticProject);
-        setLoadingProject(false);
-      } else {
-        try {
-          const { data, error } = await supabase
-            .from('projects')
-            .select('*')
-            .eq('id', id)
-            .single();
-
-          if (error) throw error;
-
-          if (data) {
-            setProject({
-              ...data,
-              designSystem: data.designSystem || { font: 'Inter', colors: [] }
-            });
-          }
-        } catch (err) {
-          console.error("Error fetching project details:", err);
-        } finally {
-          setLoadingProject(false);
-        }
-      }
-    };
-
     setIsLoaded(false);
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-    getProject();
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "instant",
+    });
 
     const timer = setTimeout(() => {
       setIsLoaded(true);
     }, 100);
 
     return () => clearTimeout(timer);
-  }, [id, pathname]);
+  }, [pathname]);
 
   const staggerContainer = {
     hidden: { opacity: 0 },
@@ -227,10 +195,6 @@ const ProjectDetails = () => {
     hidden: { opacity: 0, scale: 0.96 },
     visible: { opacity: 1, scale: 1, transition: { duration: 1.2, ease: "easeInOut" } }
   };
-
-  if (loadingProject) {
-    return <div style={{ textAlign: 'center', padding: '100px 20px', color: 'white' }}>Loading project details...</div>;
-  }
 
   if (!project) {
     return (

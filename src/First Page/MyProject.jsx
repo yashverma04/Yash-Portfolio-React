@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../Style/MyProject.css';
 import { useLoader } from '../Context/LoaderContext';
-import { supabase } from '../supabaseClient';
 
 
 // Line 51: export const MyProject = () => { ...
@@ -71,40 +70,7 @@ export const MyProject = () => {
   const [headerVisible, setHeaderVisible] = useState(false);
   const [cardsVisible, setCardsVisible] = useState(Array(gridProjects.length).fill(false));
   const [featuresVisible, setFeaturesVisible] = useState(Array(featuredProjects.length).fill(false));
-  const [dynamicProjects, setDynamicProjects] = useState([]);
   const { triggerLoading } = useLoader();
-
-  useEffect(() => {
-    const fetchDynamicProjects = async () => {
-      try {
-        const { data, error } = await supabase
-          .from('projects')
-          .select('*')
-          .order('created_at', { ascending: false });
-
-        if (error) throw error;
-
-        setDynamicProjects(data || []);
-        // Update cardsVisible length for dynamic content
-        setCardsVisible(prev => [...prev, ...Array((data || []).length).fill(false)]);
-      } catch (err) {
-        console.error('Error fetching dynamic projects:', err);
-      }
-    };
-    fetchDynamicProjects();
-  }, []);
-
-  const combinedProjects = [
-    ...gridProjects,
-    ...dynamicProjects.map(p => ({
-      id: p.id,
-      category: p.category,
-      title: p.title,
-      imageUrl: p.imageUrl, // Supabase provides public URLs
-      isDynamic: true,
-      description: p.description
-    }))
-  ];
 
   const handleCardClick = (id) => {
     triggerLoading(() => {
@@ -151,7 +117,7 @@ export const MyProject = () => {
     featureRefs.current.forEach(feat => feat && observer.observe(feat));
 
     return () => observer.disconnect();
-  }, [combinedProjects.length]);
+  }, []);
 
   return (
     <>
@@ -163,7 +129,7 @@ export const MyProject = () => {
 
         {/* 2. Top Grid Section */}
         <div className="projects-grid">
-          {combinedProjects.map((project, index) => (
+          {gridProjects.map((project, index) => (
             <div
               key={project.id}
               ref={el => cardsRef.current[index] = el}
