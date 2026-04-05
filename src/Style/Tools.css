@@ -1,161 +1,137 @@
-/* Container Layout */
-.tools-section {
-    min-height: 100vh;
-    background-color: rgba(20, 20, 20, 0.4);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 80px 50px;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap');
+
+/* ===== TOOLS SECTION ===== */
+.tools-wrap {
+  padding: 100px 0;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
 }
 
-/* Title Styling */
-.tools-title {
-    font-size: 2.5rem;
-    font-weight: 700;
-    color: #ffffff;
-    margin-bottom: 3rem;
-    letter-spacing: -0.025em;
-    text-align: center;
-    opacity: 0;
-    transform: translateY(-30px);
+/* Section top label */
+.tools-tag {
+  display: block;
+  text-align: center;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #ff8a7a;
+  margin-bottom: 14px;
 }
 
-@keyframes fadeInDown {
-    from {
-        opacity: 0;
-        transform: translateY(-30px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.tools-heading {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  color: #f4f0ff;
+  text-align: center;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 10px;
 }
 
-.tools-title.visible {
-    animation: fadeInDown 0.7s ease-out 0.1s forwards;
+.tools-heading em {
+  font-style: normal;
+  color: #ff8a7a;
 }
 
-/* Grid Layout (Responsive) */
-.tools-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    /* Mobile: 1 column */
-    gap: 2rem;
-    width: 100%;
-    max-width: 1200px;
+.tools-sub {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #59546a;
+  margin-bottom: 64px;
 }
 
-/* Tablet Breakpoint */
-@media (min-width: 640px) {
-    .tools-grid {
-        grid-template-columns: repeat(2, 1fr);
-        /* Tablet: 2 columns */
-    }
+/* Fade mask on marquee edges */
+.marquee-outer {
+  position: relative;
+}
+.marquee-outer::before,
+.marquee-outer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 140px;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+.marquee-outer::before {
+  left: 0;
+  background: linear-gradient(90deg, #100f13 0%, transparent 100%);
+}
+.marquee-outer::after {
+  right: 0;
+  background: linear-gradient(-90deg, #100f13 0%, transparent 100%);
 }
 
-/* Desktop Breakpoint */
-@media (min-width: 1024px) {
-    .tools-grid {
-        grid-template-columns: repeat(4, 1fr);
-        /* Desktop: 4 columns */
-    }
+/* Marquee track */
+.marquee-row {
+  display: flex;
+  gap: 16px;
+  overflow: hidden;
+  margin-bottom: 16px;
 }
 
-/* Card Styling */
-.tool-card {
-    background-color: rgba(255, 255, 255, 0.075);
-    /* Card thoda solid rakha */
-    border-radius: 20px;
-    padding: 40px 20px;
-    text-align: center;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-    transition: all 0.3s ease;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid #0088ff83;
-    opacity: 0;
-    transform: scale(0.9) translateY(30px);
+.marquee-track {
+  display: flex;
+  gap: 16px;
+  flex-shrink: 0;
+  animation: scroll 28s linear infinite;
+  will-change: transform;
 }
 
+.marquee-track.reverse { animation: scrollRev 28s linear infinite; }
 
-@keyframes zoomIn {
-    from {
-        opacity: 0;
-        transform: scale(0.9) translateY(30px);
-    }
+.marquee-row:hover .marquee-track { animation-play-state: paused; }
 
-    to {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-    }
+@keyframes scroll { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+@keyframes scrollRev { 0%{transform:translateX(-50%)} 100%{transform:translateX(0)} }
+
+/* Individual tool pill */
+.tool-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 22px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 14px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  cursor: default;
+  transition: all .3s ease;
 }
 
-.tool-card.visible {
-    animation: zoomIn 0.6s ease-out forwards;
+.tool-pill:hover {
+  background: rgba(255,97,84,0.07);
+  border-color: rgba(255,97,84,0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(255,97,84,.1);
 }
 
-/* Stagger animations for tool cards */
-.tools-grid>div:nth-child(1) .tool-card.visible {
-    animation: zoomIn 0.6s ease-out 0.2s forwards;
+.tool-pill img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  transition: transform .3s ease;
 }
 
-.tools-grid>div:nth-child(2) .tool-card.visible {
-    animation: zoomIn 0.6s ease-out 0.35s forwards;
+.tool-pill:hover img { transform: scale(1.15); }
+
+.tool-pill span {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #a09cb2;
+  transition: color .3s;
 }
 
-.tools-grid>div:nth-child(3) .tool-card.visible {
-    animation: zoomIn 0.6s ease-out 0.5s forwards;
-}
-
-.tools-grid>div:nth-child(4) .tool-card.visible {
-    animation: zoomIn 0.6s ease-out 0.65s forwards;
-}
-
-
-
-/* Hover Effects - Only for Card */
-.tool-card:hover {
-    /* Cyan Glow Effect - Matching About section */
-    border-color: #00d4ff;
-    box-shadow: 0 20px 60px rgba(0, 200, 255, 0.5),
-        0 0 40px rgba(0, 200, 255, 0.4);
-    transform: translateY(-8px);
-    /* Moves card up */
-    background-color: rgba(255, 255, 255, 0.1);
-}
-
-/* Icon wrapper - No transition or hover effect anymore */
-.tool-icon-wrapper {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 20px;
-}
-
-/* Image Styling */
-.tool-icon {
-    width: 80px;
-    height: 80px;
-    object-fit: contain;
-    margin-bottom: 20px;
-}
-
-/* Text Styling */
-.tool-name {
-    font-size: 1.25rem;
-    font-weight: 600;
-    color: #ffffff;
-    letter-spacing: 0.025em;
-    margin: 0;
-}
+.tool-pill:hover span { color: #f4f0ff; }
 
 @media (max-width: 768px) {
-    .tools-section {
-        padding: 80px 20px;
-    }
+  .tools-wrap { padding: 72px 0; }
+  .tools-heading { font-size: 1.8rem; }
 }

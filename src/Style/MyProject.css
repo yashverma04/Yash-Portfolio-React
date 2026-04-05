@@ -1,349 +1,530 @@
-/* Reset & Base Styles */
-* {
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap');
+
+*,
+*::before,
+*::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-.main-container {
+/* =========================================
+   PROJECTS SECTION
+   ========================================= */
+.proj-section {
+    padding: 110px 0 130px;
+    position: relative;
+    overflow: hidden;
+}
+
+.proj-blob1 {
+    position: absolute;
+    top: 5%;
+    left: -6%;
+    width: 480px;
+    height: 480px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 97, 84, .07) 0%, transparent 70%);
+    pointer-events: none;
+    filter: blur(30px);
+}
+
+.proj-blob2 {
+    position: absolute;
+    bottom: 10%;
+    right: -6%;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(155, 93, 229, .06) 0%, transparent 70%);
+    pointer-events: none;
+    filter: blur(30px);
+}
+
+.proj-inner {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 80px 50px;
+    padding: 0 48px;
+    position: relative;
+    z-index: 2;
 }
 
-/* Header Styles */
-.header {
-    text-align: center;
-    margin-bottom: 50px;
+/* =========================================
+   HEADER
+   ========================================= */
+.proj-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 64px;
+    gap: 24px;
 }
 
-.header h1 {
-    font-size: 2.8rem;
-    color: #ffffff;
+.proj-eyebrow {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.7rem;
     font-weight: 700;
-    opacity: 0;
-    transform: translateY(30px);
-    /* Neeche se upar */
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #ff8a7a;
+    display: block;
+    margin-bottom: 10px;
 }
 
-@keyframes fadeInDown {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-        /* Neeche se start */
-    }
+.proj-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    color: #f4f0ff;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    word-break: break-word;
+}
 
+.proj-title .underline-accent {
+    display: inline-block;
+    position: relative;
+}
+
+.proj-title .underline-accent::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #ff6154, #9b5de5);
+    border-radius: 2px;
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: lineGrow .8s ease .4s forwards;
+}
+
+@keyframes lineGrow {
     to {
-        opacity: 1;
-        transform: translateY(0);
+        transform: scaleX(1);
     }
 }
 
-.header.visible h1 {
-    animation: fadeInDown 0.7s ease-out 0.1s forwards;
+.proj-count {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.82rem;
+    color: #59546a;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    padding: 7px 16px;
+    border-radius: 100px;
+    flex-shrink: 0;
+    align-self: flex-start;
+    margin-top: 6px;
 }
 
-/* --- GRID SECTION --- */
-.projects-grid {
+/* =========================================
+   FOLDER / CARD-STACK GRID
+   ========================================= */
+.portfolio-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 30px;
-    justify-content: center;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 52px 44px;
     margin-bottom: 100px;
 }
 
-.project-card {
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-radius: 16px;
-    overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+/* ── ONE FOLDER ITEM ── */
+.folder-item {
     display: flex;
     flex-direction: column;
-    opacity: 0;
-    margin-top: 40px;
+    gap: 18px;
+    cursor: pointer;
 }
 
-@keyframes slideInUp {
-    from {
-        opacity: 0;
-        margin-top: 40px;
-    }
-
-    to {
-        opacity: 1;
-        margin-top: 0;
-    }
-}
-
-.project-card.visible {
-    animation: slideInUp 0.7s ease-out forwards;
-}
-
-/* Grid Stagger Delays */
-.projects-grid>div:nth-child(1).visible {
-    animation-delay: 0.1s;
-}
-
-.projects-grid>div:nth-child(2).visible {
-    animation-delay: 0.2s;
-}
-
-.projects-grid>div:nth-child(3).visible {
-    animation-delay: 0.3s;
-}
-
-.projects-grid>div:nth-child(4).visible {
-    animation-delay: 0.4s;
-}
-
-.projects-grid>div:nth-child(5).visible {
-    animation-delay: 0.5s;
-}
-
-.projects-grid>div:nth-child(6).visible {
-    animation-delay: 0.6s;
-}
-
-.project-card:hover {
-    transform: translateY(-20px) scale(1.03);
-    border-color: rgba(0, 200, 255, 0.6);
-    box-shadow: 0 25px 50px rgba(0, 136, 255, 0.4),
-        0 0 40px rgba(0, 200, 255, 0.3),
-        inset 0 0 20px rgba(0, 136, 255, 0.1);
-}
-
-.card-image-container {
-    width: 100%;
-    height: 220px;
-    overflow: hidden;
+/* The container that holds the 3 stacked cards */
+.card-stack {
     position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    /* nice landscape card ratio */
+    /* Give headroom so fanning cards don't clip */
+    margin-left: 14px;
+    width: calc(100% - 14px);
 }
 
-.project-image {
+/* ── BASE CARD ── */
+.s-card {
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    overflow: hidden;
+    transition:
+        transform .5s cubic-bezier(.4, 0, .2, 1),
+        opacity .5s ease,
+        box-shadow .5s ease;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+}
+
+.s-card img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    pointer-events: none;
+    user-select: none;
     display: block;
 }
 
-.card-content {
-    padding: 30px;
-    text-align: center;
-    background-color: #fff;
-    flex-grow: 1;
-}
-
-.category {
-    color: #0088ff;
-    font-weight: 700;
-    font-size: 0.9rem;
-    text-transform: uppercase;
-    margin-bottom: 8px;
-    letter-spacing: 0.5px;
-}
-
-.project-title {
-    font-size: 18px;
-    font-weight: 500;
-    color: #333;
-    margin: 0;
-    line-height: 1.4;
-}
-
-/* --- FEATURE SECTION (SLIDE ANIMATIONS) --- */
-
-.features-container {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 120px;
-    padding: 60px 0;
-    overflow-x: hidden;
-    /* Slide animation ke liye overflow hide kiya */
-}
-
-.features-container::before {
+/* tint overlay for mid / back cards */
+.s-card::after {
     content: '';
     position: absolute;
-    left: 50%;
-    top: 0;
-    bottom: 0;
-    width: 4px;
-    background: linear-gradient(to bottom, transparent 0%, #0088ff13 15%, #00c6ff 50%, #0088ff13 85%, transparent 100%);
-    transform: translateX(-50%);
-    z-index: 0;
-    border-radius: 10px;
+    inset: 0;
+    border-radius: 18px;
+    pointer-events: none;
 }
 
-/* Animations Definitions */
-@keyframes slideFromLeft {
-    from {
-        opacity: 0;
-        transform: translateX(-150px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
+/* ── BACK card (3rd / farthest) ── */
+.s-card.s-back {
+    z-index: 1;
+    transform: rotate(6deg) translateX(10px) translateY(12px) scale(0.92);
+    opacity: 0.38;
 }
 
-@keyframes slideFromRight {
-    from {
-        opacity: 0;
-        transform: translateX(150px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
+.s-card.s-back::after {
+    background: rgba(155, 93, 229, 0.25);
+    /* violet tint */
 }
 
-.feature-row {
+/* ── MID card (2nd) ── */
+.s-card.s-mid {
+    z-index: 2;
+    transform: rotate(3deg) translateX(5px) translateY(6px) scale(0.962);
+    opacity: 0.65;
+}
+
+.s-card.s-mid::after {
+    background: rgba(20, 16, 28, 0.3);
+    /* dark tint */
+}
+
+/* ── FRONT card (1st / clear) ── */
+.s-card.s-front {
+    z-index: 3;
+    transform: rotate(0deg) translateX(0) translateY(0) scale(1);
+    opacity: 1;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, .5);
+}
+
+/* ──────────────────────────────────────────
+   HOVER STATES — cards fan out to the LEFT
+   ────────────────────────────────────────── */
+.folder-item:hover .s-back {
+    transform: rotate(-9deg) translateX(-36px) translateY(16px) scale(0.89);
+    opacity: 0.48;
+}
+
+.folder-item:hover .s-mid {
+    transform: rotate(-3.5deg) translateX(-16px) translateY(7px) scale(0.955);
+    opacity: 0.74;
+}
+
+.folder-item:hover .s-front {
+    transform: rotate(1.5deg) translateX(0) translateY(-12px) scale(1.04);
+    box-shadow:
+        0 32px 64px rgba(0, 0, 0, .55),
+        0 0 40px rgba(255, 97, 84, .2);
+    border-color: rgba(255, 97, 84, .25);
+}
+
+/* ── PROJECT INFO below the stack ── */
+.folder-info {
+    padding-left: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.folder-top-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 100px;
-    position: relative;
-    z-index: 1;
-    width: 100%;
+}
+
+.folder-num {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #ff8a7a;
+}
+
+.folder-arrow {
+    font-size: 0.9rem;
+    color: #3a3547;
+    transform: translateX(-4px);
     opacity: 0;
-    /* Initially Hidden */
+    transition: all .3s ease;
 }
 
-/* Left sliding features (1st and 3rd) */
-.feature-row.feature-left.visible {
-    animation: slideFromLeft 0.8s ease-out forwards;
+.folder-item:hover .folder-arrow {
+    opacity: 1;
+    transform: translateX(0);
+    color: #ff8a7a;
 }
 
-/* Right sliding features (2nd) */
-.feature-row.feature-right.visible {
-    animation: slideFromRight 0.8s ease-out forwards;
+.folder-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #a09cb2;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+    transition: color .3s ease;
 }
 
-.feature-row:nth-child(even) {
+.folder-item:hover .folder-title {
+    color: #f4f0ff;
+}
+
+.folder-tag {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #3a3547;
+    transition: color .3s ease;
+}
+
+.folder-item:hover .folder-tag {
+    color: #7a7488;
+}
+
+
+
+/* =========================================
+   CASE STUDIES — TIMELINE LAYOUT
+   ========================================= */
+.cs-section-gap {
+    margin-top: 80px;
+}
+
+.cs-timeline-container {
+    position: relative;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* Central vertical line */
+.cs-timeline-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    background: linear-gradient(180deg, transparent, rgba(255, 97, 84, 0.4), rgba(155, 93, 229, 0.4), transparent);
+    z-index: 0;
+}
+
+/* Each row */
+.cs-timeline-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    margin-bottom: 120px;
+    opacity: 0;
+    z-index: 2; /* Ensures the row and circle sit above the background line */
+}
+
+.cs-timeline-row.cs-in {
+    animation: csSlideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes csSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Alternate row direction */
+.cs-timeline-row.cs-row-reverse {
     flex-direction: row-reverse;
 }
 
-.feature-number {
+/* The central numbered circle */
+.cs-timeline-circle {
     position: absolute;
     left: 50%;
-    transform: translateX(-50%);
-    width: 50px;
-    height: 50px;
-    background-color: #0088ff;
-    border: 5px solid #fff;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 48px;
+    height: 48px;
+    background: #ff6154;
+    /* Theme Coral */
+    border: 4px solid rgba(255, 255, 255, 0.15);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: white;
-    font-weight: 700;
+    font-family: 'Outfit', sans-serif;
     font-size: 1.2rem;
-    box-shadow: 0 4px 15px rgba(0, 136, 255, 0.3);
+    font-weight: 800;
+    color: #ffffff;
+    box-shadow: 0 0 20px rgba(255, 97, 84, 0.4);
     z-index: 2;
 }
 
-.feature-image-wrapper {
-    flex: 1;
-    max-width: 42%;
+/* Half width panels */
+.cs-timeline-content,
+.cs-timeline-img-wrap {
+    width: 42%;
 }
 
-.feature-image {
+.cs-timeline-content {
+    padding: 0 20px;
+}
+
+.cs-name {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 800;
+    color: #f4f0ff;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    margin-bottom: 24px;
+    word-break: break-word;
+}
+
+.cs-desc {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: #a09cb2;
+}
+
+.cs-brand {
+    font-weight: 700;
+    color: #ff6154;
+}
+
+.cs-timeline-img-wrap {
+    position: relative;
+    border-radius: 20px;
+    transition: transform 0.5s ease;
+}
+
+.cs-timeline-img {
     width: 100%;
     height: auto;
     border-radius: 20px;
     display: block;
+    /* box-shadow: 0 24px 64px rgba(0,0,0,0.4); */
 }
 
-.feature-content {
-    flex: 1;
-    max-width: 42%;
+.cs-timeline-row:hover .cs-timeline-img-wrap {
+    transform: scale(1.03) translateY(-5px);
 }
 
-.feature-title {
-    font-size: 2.5rem;
-    font-weight: 600;
-    color: #ffffff;
-    margin-bottom: 20px;
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 1024px) {
+    .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 44px 32px;
+    }
+
+    .proj-inner {
+        padding: 0 32px;
+    }
+
+    .cs-timeline-content {
+        width: 45%;
+    }
+
+    .cs-timeline-img-wrap {
+        width: 45%;
+    }
 }
 
-.feature-desc {
-    font-size: 1rem;
-    line-height: 1.8;
-    color: #ffffff;
-    text-align: justify;
-}
+@media (max-width: 768px) {
+    .proj-section {
+        padding: 80px 0 100px;
+    }
 
-.brand-highlight {
-    color: #0088ff;
-    font-weight: 700;
-}
+    .proj-inner {
+        padding: 0 20px;
+    }
 
-/* --- RESPONSIVE FIXES --- */
+    .proj-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 
-@media (max-width: 900px) {
-    .features-container::before {
-        left: 20px;
+    .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 36px 24px;
+    }
+
+    .card-stack {
+        margin-left: 8px;
+        width: calc(100% - 8px);
+    }
+
+    .folder-item:hover .s-back {
+        transform: rotate(-6deg) translateX(-22px) translateY(12px) scale(0.9);
+    }
+
+    .folder-item:hover .s-mid {
+        transform: rotate(-2deg) translateX(-10px) translateY(5px) scale(0.955);
+    }
+
+    .cs-section-gap {
+        margin-top: 60px;
+    }
+
+    /* Reposition timeline for mobile (line on left side) */
+    .cs-timeline-line {
+        left: 24px;
         transform: none;
     }
 
-    .main-container {
-        padding: 80px 20px;
+    .cs-timeline-row,
+    .cs-timeline-row.cs-row-reverse {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 80px;
+        padding-left: 70px;
     }
 
-    .feature-number {
-        left: 20px;
-        transform: translateX(-50%);
+    .cs-timeline-circle {
+        left: 24px;
+        top: 0;
+        transform: translate(-50%, 0);
         width: 40px;
         height: 40px;
         font-size: 1rem;
     }
 
-    .feature-row,
-    .feature-row:nth-child(even) {
-        flex-direction: column;
-        align-items: flex-start;
-        padding-left: 60px;
-        gap: 30px;
-    }
-
-    /* Mobile par side slide ki jagah simple fade-in up */
-    @keyframes mobileFadeIn {
-        from {
-            opacity: 0;
-            transform: translateY(30px);
-        }
-
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    .feature-row.feature-left.visible,
-    .feature-row.feature-right.visible {
-        animation: mobileFadeIn 0.8s ease-out forwards;
-    }
-
-    .feature-image-wrapper,
-    .feature-content {
-        max-width: 100%;
+    .cs-timeline-content,
+    .cs-timeline-img-wrap {
         width: 100%;
     }
 
-    .feature-title {
-        text-align: left;
-        font-size: 2rem;
+    .cs-timeline-content {
+        padding: 0;
+        margin-bottom: 30px;
     }
+}
 
-    .feature-desc {
-        text-align: left;
+@media (max-width: 480px) {
+    .portfolio-grid {
+        grid-template-columns: 1fr;
     }
 }

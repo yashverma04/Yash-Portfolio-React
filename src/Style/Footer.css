@@ -1,237 +1,209 @@
-/* Reset & Base Config */
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap');
 
+/* ===== FOOTER ===== */
 .page-wrapper {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  /* Push footer to bottom */
-  color: white;
 }
 
-/* --- Footer Container --- */
 .footer-section {
   position: relative;
-  background-color: #080808;
-  padding: 60px 20px 20px 20px;
   overflow: hidden;
-  /* Important: Keeps the moving blob inside */
-  border-top: 1px solid #1a1a1a;
-}
-
-/* --- The Moving Blue Blob (Animation Logic) --- */
-.blue-blur-circle {
-  position: absolute;
-  width: 300px;
-  height: 300px;
-  background: #007bff;
-  /* Bright Blue */
-  border-radius: 50%;
-  filter: blur(100px);
-  opacity: 0.5;
-  z-index: 0;
-  /* Behind the text */
-
-  /* Animation Property */
-  animation: floatAround 15s infinite alternate ease-in-out;
-}
-
-/* Animation Keyframes */
-@keyframes floatAround {
-  0% {
-    bottom: -50px;
-    right: -50px;
-    transform: scale(1);
-  }
-
-  33% {
-    bottom: 50px;
-    right: 20%;
-    transform: scale(1.2);
-  }
-
-  66% {
-    bottom: -20px;
-    right: 40%;
-    transform: scale(0.9);
-  }
-
-  100% {
-    bottom: 30px;
-    right: 10%;
-    transform: scale(1.1);
-  }
-}
-
-/* --- Content Container --- */
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  position: relative;
   z-index: 1;
-  /* Puts text ABOVE the blue blob */
 }
 
-.footer-grid {
-  display: grid;
-  grid-template-columns: 250px auto;
-  gap: 80px;
-  margin-bottom: 50px;
-  justify-content: start;
+/* ── CTA Band ── */
+.footer-cta {
+  background: linear-gradient(135deg, rgba(255, 97, 84, 0.08) 0%, rgba(155, 93, 229, 0.07) 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 80px 40px;
+  text-align: center;
 }
 
-/* --- Headings --- */
-h3 {
-  font-size: 20px;
+.cta-label {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.7rem;
   font-weight: 700;
-  margin-bottom: 25px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #ff8a7a;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.cta-heading {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 800;
+  color: #f4f0ff;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+.cta-sub {
+  font-size: 0.95rem;
+  color: #59546a;
+  margin-bottom: 36px;
+}
+
+.cta-email-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #ff6154;
   color: #ffffff;
-}
-
-/* --- Links Section (UPDATED FOR SLIDING EFFECT) --- */
-.footer-links ul {
-  list-style: none;
-}
-
-.footer-links li {
-  margin-bottom: 15px;
-}
-
-.footer-links a {
-  color: #a1a1aa;
-  /* Light gray */
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 14px 30px;
+  border-radius: 12px;
   text-decoration: none;
-  font-size: 16px;
-
-  /* New properties for sliding effect */
-  display: inline-block;
-  /* Required for transform to work */
-  transition: all 0.3s ease;
-  /* Smooth transition for color and movement */
+  transition: all .3s ease;
+  box-shadow: 0 8px 24px rgba(255, 97, 84, .3);
 }
 
-.footer-links a:hover {
-  color: #007bff;
-  /* Blue on hover */
-  transform: translateX(10px);
-  /* Slide 10px to the right */
+.cta-email-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 40px rgba(255, 97, 84, .45);
+  background: #ff4f41;
 }
 
-/* --- Contact Section --- */
-.contact-item {
-  display: flex;
+/* ── Bottom Bar ── */
+.footer-bottom {
+  background: #0d0c10;
+  border-top: 1px solid rgba(255, 255, 255, 0.055);
+  padding: 32px 40px;
+}
+
+.footer-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: 15px;
-  margin-bottom: 20px;
-  color: #a1a1aa;
+  gap: 24px;
 }
 
-.icon-box {
-  width: 40px;
-  height: 40px;
-  background-color: #1f1f1f;
-  border-radius: 50%;
+/* Logo / name */
+.footer-brand {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  transition: 0.3s;
-  font-size: 18px;
+  flex-direction: column;
+  gap: 4px;
 }
 
-.contact-item:hover .icon-box {
-  background-color: #007bff;
+.footer-brand-name {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #f4f0ff;
+  letter-spacing: -0.02em;
 }
 
-/* --- Social Icons --- */
-.social-icons {
+.footer-brand-name span {
+  background: linear-gradient(135deg, #ff6154, #9b5de5);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.footer-brand-tagline {
+  font-size: 0.75rem;
+  color: #44404f;
+}
+
+/* Center links */
+.footer-links {
   display: flex;
-  gap: 15px;
-  margin-top: 30px;
+  gap: 4px;
+}
+
+.footer-link {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #59546a;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: all .2s ease;
+}
+
+.footer-link:hover {
+  color: #f4f0ff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Right: social + copyright */
+.footer-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 8px;
 }
 
 .social-btn {
-  width: 45px;
-  height: 45px;
-  background-color: #18181b;
-  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #ffffff;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  font-size: 20px;
+  color: #59546a;
+  font-size: 15px;
   text-decoration: none;
-  /* Underline hatane ke liye */
+  transition: all .25s ease;
 }
 
 .social-btn:hover {
-  background-color: #007bff;
-  color: white;
-  transform: translateY(-3px);
+  color: #ff8a7a;
+  background: rgba(255, 97, 84, .08);
+  border-color: rgba(255, 97, 84, .22);
+  transform: translateY(-2px);
 }
 
-
-
-/* --- Bottom Bar (Desktop Default) --- */
-.bottom-bar {
-  position: relative;
-  padding-top: 25px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  color: #ffffff;
-  font-size: 14px;
-  font-weight: 600;
+.footer-copy {
+  font-size: 0.72rem;
+  color: #44404f;
 }
 
-/* Gradient Glow Border Top */
-.bottom-bar::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg,
-      transparent,
-      #00d4ff 20%,
-      #0088ff 50%,
-      #00d4ff 80%,
-      transparent);
-  box-shadow: 0 0 10px rgba(0, 212, 255, 0.5),
-    0 0 20px rgba(0, 136, 255, 0.3);
+/* Project page footer nav */
+.proj-footer-links .footer-link {
+  color: #59546a;
 }
 
-/* =========================================
-   MOBILE RESPONSIVENESS (UPDATED)
-   ========================================= */
+/* ===== RESPONSIVE ===== */
 @media (max-width: 768px) {
-  .footer-grid {
-    grid-template-columns: 1fr;
-    gap: 40px;
+  .footer-cta {
+    padding: 60px 24px;
   }
 
-  /* --- YAHAN CHANGE KIYA HAI --- */
-  /* Ye code bottom bar ko mobile me center layega */
-  .bottom-bar {
-    flex-direction: column;
-    /* Items ko upar-niche karta hai */
-    justify-content: center;
-    /* Center me lata hai */
-    align-items: center;
-    /* Horizontal center alignment */
+  .footer-bottom {
+    padding: 28px 20px;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr;
     text-align: center;
-    /* Text ko center align karta hai */
-    gap: 15px;
-    /* Items ke beech me thoda gap deta hai */
-    font-size: 12px;
-    /* Mobile par font size chhota */
+    justify-items: center;
+    gap: 20px;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .footer-right {
+    align-items: center;
   }
 }

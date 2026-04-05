@@ -1,167 +1,116 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Download } from 'lucide-react';
+import React from 'react';
+import { Download, ArrowRight } from 'lucide-react';
+import { motion } from 'framer-motion';
 import Profile from '../assets/Profile.png';
 import "../Style/About.css";
 import myResume from '../assets/Resume/Resume.pdf';
 
 export default function About() {
-    const textSectionRef = useRef(null);
-    const imageSectionRef = useRef(null);
-    const imageContainerRef = useRef(null);
-    const [textVisible, setTextVisible] = useState(false);
-    const [imageVisible, setImageVisible] = useState(false);
-    const [tilt, setTilt] = useState({ x: 0, y: 0 });
-
-    // --- Dynamic Experience Calculation ---
     const calculateExperience = () => {
-        const startDate = new Date('2024-09-01'); // Aapki joining date
+        const start = new Date('2024-09-01');
         const today = new Date();
+        const months = (today.getFullYear() - start.getFullYear()) * 12 + (today.getMonth() - start.getMonth());
+        return (months / 12).toFixed(1);
+    };
+    const exp = calculateExperience();
 
-        // Mahino ka fark nikalne ke liye
-        const totalMonths = (today.getFullYear() - startDate.getFullYear()) * 12 + (today.getMonth() - startDate.getMonth());
-
-        // Isse 1.3, 1.4 jaisa format milega
-        const years = (totalMonths / 12).toFixed(1);
-        return years;
+    const containerVariants = {
+        hidden: { opacity: 0 },
+        visible: {
+            opacity: 1,
+            transition: { staggerChildren: 0.15, delayChildren: 0.2 }
+        }
     };
 
-    const experienceYears = calculateExperience();
-    // --------------------------------------
-
-    // --- 3D Parallax Tilt Effect ---
-    const handleMouseMove = (e) => {
-        if (!imageContainerRef.current) return;
-
-        const card = imageContainerRef.current;
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-
-        const rotateX = ((y - centerY) / centerY) * -10; // -10 to 10 degrees
-        const rotateY = ((x - centerX) / centerX) * 10;  // -10 to 10 degrees
-
-        setTilt({ x: rotateX, y: rotateY });
+    const itemVariants = {
+        hidden: { opacity: 0, y: 30 },
+        visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: "easeOut" } }
     };
-
-    const handleMouseLeave = () => {
-        setTilt({ x: 0, y: 0 });
-    };
-
-    const handleMouseEnter = () => {
-        // Optional: can add entry animation here if needed
-    };
-    // ---------------------------------
-
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        if (entry.target === textSectionRef.current) {
-                            setTextVisible(true);
-                        } else if (entry.target === imageSectionRef.current) {
-                            setImageVisible(true);
-                        }
-                        observer.unobserve(entry.target);
-                    }
-                });
-            },
-            { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
-        );
-
-        if (textSectionRef.current) observer.observe(textSectionRef.current);
-        if (imageSectionRef.current) observer.observe(imageSectionRef.current);
-
-        return () => {
-            if (textSectionRef.current) observer.unobserve(textSectionRef.current);
-            if (imageSectionRef.current) observer.unobserve(imageSectionRef.current);
-        };
-    }, []);
 
     return (
         <>
-            <div id="about" className="about-section">
-                {/* content */}
-            </div>
-            <div className="About">
-                <div className="about-wrapper">
+            <div id="about" style={{ display: 'block', height: 0 }} />
+            <section className="hero-wrap">
+                <div className="hero-grid">
 
-                    {/* Left Side: Text */}
-                    <div ref={textSectionRef} className={`text-section ${textVisible ? 'visible' : ''}`}>
-                        <h1 className="greeting">
-                            <span className="hand-icon">👋</span> Hey there! I'm Yash
-                        </h1>
+                    {/* ── Left: Text ── */}
+                    <motion.div 
+                        className="hero-text"
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: true, amount: 0.2 }}
+                        variants={containerVariants}
+                        style={{ opacity: 1, transform: "none", animation: "none" }} // Override old CSS classes
+                    >
+                        <motion.div variants={itemVariants} className="status-pill">
+                            <span className="status-dot" />
+                            Available for work
+                        </motion.div>
 
-                        <h2 className="profession">
-                            I am, <span className="highlight-blue">UI \ UX Designer</span>
-                        </h2>
+                        <motion.h1 variants={itemVariants} className="hero-name">
+                            Hey, I'm{' '}
+                            <span className="hero-name-gradient">Yash Verma</span>
+                        </motion.h1>
 
-                        <div className="description">
-                            <p>
-                                {/* Experience ab yahan dynamic hai */}
-                                With over {experienceYears} years of experience in crafting user-centric digital products,
-                                I specialize in turning complex problems into intuitive and elegant designs.
-                                My work focuses on understanding user behavior to create seamless interfaces
-                                that balance functionality with aesthetics.
-                            </p>
-                            <p>
-                                I bridge the gap between business goals and user needs through a research-backed
-                                approach. Additionally, my background in frontend development (React) allows
-                                me to ensure that my designs are not only visually stunning but also technically
-                                feasible and high-performing.
-                            </p>
-                        </div>
+                        <motion.p variants={itemVariants} className="hero-role">
+                            <strong>UI / UX Designer</strong> &amp; Frontend Developer
+                        </motion.p>
 
-                        <a
-                            href={myResume}
-                            download="Yash_Verma_Resume.pdf"
-                            className="resume-btn"
-                            style={{
-                                textDecoration: 'none',
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: '8px'
-                            }}
-                        >
-                            DOWNLOAD RESUME
-                            <Download size={20} strokeWidth={2.5} />
-                        </a>
-                    </div>
+                        <motion.div variants={itemVariants} className="hero-divider" />
 
-                    {/* Right Side: Image */}
-                    <div ref={imageSectionRef} className={`image-section ${imageVisible ? 'visible' : ''}`}>
-                        <div className="image-wrapper">
-                            <div
-                                ref={imageContainerRef}
-                                className="image-container"
-                                onMouseMove={handleMouseMove}
-                                onMouseLeave={handleMouseLeave}
-                                onMouseEnter={handleMouseEnter}
-                                style={{
-                                    transform: `perspective(1000px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) scale3d(1, 1, 1)`,
-                                    transition: 'transform 0.1s ease-out'
-                                }}
-                            >
-                                <img
-                                    src={Profile}
-                                    alt="Yash Profile"
-                                    className="profile-img"
-                                />
+                        <motion.p variants={itemVariants} className="hero-desc">
+                            With over {exp} years crafting user-centric digital products, I turn complex
+                            problems into intuitive, elegant designs. My research-backed process ensures
+                            every pixel is purposeful — and technically feasible.
+                        </motion.p>
+
+                        <motion.div variants={itemVariants} className="hero-stats">
+                            <div className="stat-box">
+                                <div className="stat-val">{exp}+</div>
+                                <div className="stat-lbl">Yrs Experience</div>
                             </div>
-                            <div className="floating-badge">
-                                <p className="badge-number">
-                                    {experienceYears} <span className="years-label">YEARS</span>
-                                </p>
-                                <p className="badge-text">of experience</p>
+                            <div className="stat-box">
+                                <div className="stat-val">6+</div>
+                                <div className="stat-lbl">Projects</div>
+                            </div>
+                            <div className="stat-box">
+                                <div className="stat-val">4</div>
+                                <div className="stat-lbl">Design Tools</div>
+                            </div>
+                        </motion.div>
+
+                        <motion.div variants={itemVariants} className="hero-actions">
+                            <a href={myResume} download="Yash_Verma_Resume.pdf" className="btn-primary">
+                                Download Resume <Download size={16} strokeWidth={2.5} />
+                            </a>
+                            <a href="#projects" className="btn-outline">
+                                View Work <ArrowRight size={16} strokeWidth={2.5} />
+                            </a>
+                        </motion.div>
+                    </motion.div>
+
+                    {/* ── Right: Image ── */}
+                    <motion.div 
+                        initial={{ opacity: 0, y: 40 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.2 }}
+                        transition={{ duration: 0.7, ease: "easeOut" }}
+                        className="hero-image-col"
+                        style={{ opacity: 1, transform: "none", animation: "none" }} // Override old CSS classes
+                    >
+                        <div className="img-frame">
+                            <div className="hero-img-mask">
+                                <img src={Profile} alt="Yash Verma" className="hero-img" />
+                            </div>
+                            <div className="exp-card">
+                                <div className="exp-num">{exp}<span>YRS</span></div>
+                                <div className="exp-label">of experience</div>
                             </div>
                         </div>
-                    </div>
+                    </motion.div>
 
                 </div>
-            </div>
+            </section>
         </>
     );
 }

@@ -1,23 +1,15 @@
 import React from 'react';
-import { useLocation } from 'react-router-dom'; 
+import { useLocation } from 'react-router-dom';
 import '../Style/Footer.css';
 
 const Footer = () => {
   const location = useLocation();
-  const isProjectPage = location.pathname.includes('/project-details');
+  const isProject = location.pathname.includes('/project-details');
+  const year = new Date().getFullYear();
 
-  // === NEW: Dynamic Year ===
-  const currentYear = new Date().getFullYear();
-
-  // === Scroll Logic ===
-  const scrollToSection = (e, sectionId) => {
-    e.preventDefault(); 
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } else {
-      console.warn(`Element with id "${sectionId}" not found!`);
-    }
+  const scrollTo = (e, id) => {
+    e.preventDefault();
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   return (
@@ -25,84 +17,73 @@ const Footer = () => {
       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
       <footer id="contact" className="footer-section">
-        <div className="blue-blur-circle"></div>
 
-        <div className="container">
-          <div className="footer-grid">
+        {/* ── CTA Band ── */}
+        <div className="footer-cta">
+          <span className="cta-label">Let's collaborate</span>
+          <h2 className="cta-heading">Got a project in mind?</h2>
+          <p className="cta-sub">I'm open to new opportunities. Let's build something amazing together.</p>
+          <a href="mailto:Vermayash182@gmail.com" className="cta-email-btn">
+            <i className="fa-solid fa-envelope" />
+            Vermayash182@gmail.com
+          </a>
+        </div>
 
-            <div className="footer-column">
-              <h3>{isProjectPage ? "Project Index" : "Quick Link"}</h3>
-              
-              <div className="footer-links">
-                <ul>
-                  {isProjectPage ? (
-                    <>
-                      <li>
-                        <a href="#about-project" onClick={(e) => scrollToSection(e, 'about-project')}>
-                          About the Project
-                        </a>
-                      </li>
-                      <li>
-                        <a href="#design-system" onClick={(e) => scrollToSection(e, 'design-system')}>
-                          Design System
-                        </a>
-                      </li>
-                      <li>
-                        <a href="#visual-showcase" onClick={(e) => scrollToSection(e, 'visual-showcase')}>
-                          Visual Showcase
-                        </a>
-                      </li>
-                    </>
-                  ) : (
-                    <>
-                      <li><a href="#">About Me</a></li>
-                      <li><a href="#tools">Tools</a></li>
-                      <li><a href="#projects">Projects</a></li>
-                      <li><a href="#contact">Contact Us</a></li>
-                    </>
-                  )}
-                </ul>
+        {/* ── Bottom Bar ── */}
+        <div className="footer-bottom">
+          <div className="footer-inner">
+
+            {/* Left: Brand */}
+            <div className="footer-brand">
+              <div className="footer-brand-name">
+                Yash <span>Verma</span>
               </div>
+              <div className="footer-brand-tagline">UI/UX Designer · India, Rajasthan</div>
             </div>
 
-            <div className="footer-column">
-              <h3>Contact</h3>
-              <div className="contact-info">
-                <div className="contact-item">
-                  <div className="icon-box"><i className="fa-solid fa-envelope"></i></div>
-                  <span>Vermayash182@gmail.com</span>
-                </div>
-                <div className="contact-item">
-                  <div className="icon-box"><i className="fa-solid fa-location-dot"></i></div>
-                  <span>India, Rajasthan</span>
-                </div>
-                <div className="contact-item">
-                  <div className="icon-box"><i className="fa-solid fa-phone"></i></div>
-                  <span>+91-9799188380</span>
-                </div>
-              </div>
+            {/* Center: Nav links */}
+            <nav className="footer-links">
+              {isProject ? (
+                <>
+                  <a href="#about-project" onClick={e => scrollTo(e, 'about-project')} className="footer-link">About Project</a>
+                  <a href="#design-system" onClick={e => scrollTo(e, 'design-system')} className="footer-link">Design System</a>
+                  <a href="#visual-showcase" onClick={e => scrollTo(e, 'visual-showcase')} className="footer-link">Showcase</a>
+                </>
+              ) : (
+                <>
+                  <a href="#about" className="footer-link">About</a>
+                  <a href="#tools" className="footer-link">Tools</a>
+                  <a href="#projects" className="footer-link">Projects</a>
+                  <a href="#contact" className="footer-link">Contact</a>
+                </>
+              )}
+            </nav>
 
-              <div className="social-icons">
-                <a className="social-btn" target="_blank" rel="noopener noreferrer">
-                  <i className="fa-brands fa-instagram"></i>
+            {/* Right: Socials + copyright */}
+            <div className="footer-right">
+              <div className="footer-socials">
+                <a className="social-btn" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                  <i className="fa-brands fa-instagram" />
                 </a>
-                <a 
-                  href="https://www.linkedin.com/in/yash-verma-217a89244?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" 
-                  className="social-btn" 
-                  target="_blank" 
+                <a
+                  href="https://www.linkedin.com/in/yash-verma-217a89244"
+                  className="social-btn"
+                  target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="LinkedIn"
                 >
-                  <i className="fa-brands fa-linkedin-in"></i>
+                  <i className="fa-brands fa-linkedin-in" />
+                </a>
+                <a href="tel:+919799188380" className="social-btn" aria-label="Phone">
+                  <i className="fa-solid fa-phone" />
                 </a>
               </div>
+              <div className="footer-copy">© {year} Yash Verma · All rights reserved</div>
             </div>
-          </div>
 
-          <div className="bottom-bar">
-            {/* Yahan 2025 ki jagah {currentYear} use kiya hai */}
-            <div>&copy; Yash Verma {currentYear} | All Rights Reserved</div>
           </div>
         </div>
+
       </footer>
     </div>
   );

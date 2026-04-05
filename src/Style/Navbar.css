@@ -1,331 +1,235 @@
-/* Fonts Import */
-@import url('https://fonts.googleapis.com/css2?family=Allura&family=Dancing+Script:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap');
 
-html {
-  scroll-behavior: smooth;
-}
-
-/* Reset & Variables */
-:root {
-  --primary-blue: #3b82f6;
-  --hover-blue: #2563eb;
-  --bg-light: #f8fafc;
-  --text-dark: #374151;
-  --border-color: rgba(219, 234, 254, 0.5);
-}
-
-
-/* Navbar Base Styles */
+/* ===== NAVBAR — FLOATING PILL STYLE ===== */
 .navbar {
-  width: 100%;
-  background-color: rgba(0, 0, 0, 0.8);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid transparent;
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  height: 80px;
-  transition: all 0.4s ease;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-}
-
-/* Scrolled State Animation */
-.navbar.scrolled {
-  height: 60px;
-  background-color: rgba(255, 255, 255, 0.95);
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-  border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    padding: 14px 0;
+    background: rgba(16, 15, 19, 0.85);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.055);
 }
 
 .container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 50px;
-  height: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 40px;
+    height: 100%;
 }
 
 .nav-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-/* Logo Styles */
+/* ===== LOGO ===== */
 .logo {
-  display: flex;
-  align-items: center;
-  text-decoration: none;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
 }
 
 .logo-image {
-  height: 50px;
-  width: auto;
-  object-fit: contain;
+    height: 40px;
+    width: auto;
+    object-fit: contain;
 }
 
-/* Desktop Menu Styles */
+.logo-gradient-overlay {
+    transition: filter .3s ease;
+}
+
+.logo:hover .logo-gradient-overlay {
+    filter: drop-shadow(0 0 8px rgba(255, 97, 84, .55));
+}
+
+/* ===== DESKTOP LINKS ===== */
 .desktop-menu {
-  display: none;
-  gap: 40px;
+    display: none;
+    gap: 2px;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 100px;
+    padding: 5px 8px;
 }
 
-/* Nav Link Hover Animation (Underline) */
 .nav-link {
-  color: rgb(255, 255, 255);
-  text-decoration: none;
-  font-size: 1rem;
-  font-weight: 500;
-  transition: color 0.3s ease;
-  position: relative;
-}
-
-.nav-link::after {
-  content: '';
-  position: absolute;
-  width: 0;
-  height: 2px;
-  bottom: -4px;
-  left: 50%;
-  transform: translateX(-50%);
-  background-color: var(--primary-blue);
-  transition: width 0.3s ease-in-out;
+    color: #a09cb2;
+    text-decoration: none;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 7px 18px;
+    border-radius: 100px;
+    transition: all .25s ease;
+    letter-spacing: 0.01em;
 }
 
 .nav-link:hover {
-  color: var(--primary-blue);
+    color: #f4f0ff;
+    background: rgba(255, 255, 255, 0.07);
 }
 
-.nav-link:hover::after {
-  width: 100%;
-}
-
-/* Mobile Toggle Button - Modern Design */
-/* Mobile Toggle Button - Custom Animated Hamburger */
+/* ===== HAMBURGER ===== */
 .mobile-toggle {
-  display: block;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  width: 40px;
-  /* Reduced from 48px */
-  height: 40px;
-  /* Reduced from 48px */
-  padding: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  z-index: 1002;
-  /* Above menu */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    transition: background .25s ease;
 }
 
-/* Container for lines */
+.mobile-toggle:hover {
+    background: rgba(255, 97, 84, 0.1);
+}
+
 .hamburger-box {
-  width: 24px;
-  /* Reduced from 30px */
-  height: 18px;
-  /* Reduced from 24px */
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: flex-start;
-  /* Align to LEFT so animation happens on RIGHT */
+    width: 20px;
+    height: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
 }
 
-/* The three lines */
 .hamburger-line {
-  display: block;
-  height: 2px;
-  /* Reduced thickness from 3px */
-  background-color: #0088ff;
-  border-radius: 4px;
-  transition: all 0.4s cubic-bezier(0.68, -0.6, 0.32, 1.6);
-  position: relative;
-  transform-origin: center;
-  box-shadow: 0 0 5px rgba(0, 136, 255, 0.4);
+    display: block;
+    height: 1.5px;
+    background: #f4f0ff;
+    border-radius: 4px;
+    transition: all .35s cubic-bezier(.77, 0, .18, 1);
 }
 
-/* Fries Style: Uneven widths */
 .hamburger-line:nth-child(1) {
-  width: 100%;
+    width: 100%;
 }
 
 .hamburger-line:nth-child(2) {
-  width: 70%;
+    width: 65%;
 }
 
 .hamburger-line:nth-child(3) {
-  width: 40%;
+    width: 40%;
 }
 
-/* Animations for Open State */
 .mobile-toggle.open .hamburger-box {
-  align-items: center;
-  /* Center them for X shape */
+    align-items: center;
 }
 
 .mobile-toggle.open .hamburger-line {
-  width: 100% !important;
-  /* Restore full width for X */
+    width: 100% !important;
 }
 
-/* Top line rotates 45deg and moves down */
 .mobile-toggle.open .hamburger-line:nth-child(1) {
-  transform: translateY(8px) rotate(45deg) !important;
-  background-color: #0088ff;
-  box-shadow: 0 0 10px rgba(0, 136, 255, 0.6);
+    transform: translateY(6.5px) rotate(45deg) !important;
+    background: var(--coral);
 }
 
-/* Middle line fades out and moves right */
 .mobile-toggle.open .hamburger-line:nth-child(2) {
-  opacity: 0;
-  transform: translateX(10px);
+    opacity: 0;
+    transform: scaleX(0);
 }
 
-/* Bottom line rotates -45deg and moves up */
 .mobile-toggle.open .hamburger-line:nth-child(3) {
-  transform: translateY(-8px) rotate(-45deg) !important;
-  background-color: #0088ff;
-  box-shadow: 0 0 10px rgba(0, 136, 255, 0.6);
+    transform: translateY(-6.5px) rotate(-45deg) !important;
+    background: var(--coral);
 }
 
-/* Hover effects */
-/* Hover effects */
-.mobile-toggle:hover .hamburger-line {
-  /* removed width: 100% to keep Fries look */
-  background-color: #0088ff;
-  box-shadow: 0 0 12px rgba(0, 136, 255, 0.8);
-}
-
-.mobile-toggle.open:hover .hamburger-line {
-  background-color: #ffffff;
-}
-
-/* =========================================
-   UPDATED MOBILE MENU (Dark Glassmorphism)
-   ========================================= */
-
+/* ===== MOBILE DROPDOWN ===== */
 .mobile-menu {
-  position: absolute;
-  top: 90px;
-  left: 50%;
-  transform: translateX(-50%) translateY(-20px);
-  width: 90%;
-  max-width: 380px;
-
-  /* Dark Glassmorphism */
-  background: rgba(0, 0, 0, 0.85);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-radius: 20px;
-  border: 1px solid rgba(0, 200, 255, 0.3);
-  box-shadow: 0 15px 40px rgba(0, 136, 255, 0.3),
-    0 0 20px rgba(0, 200, 255, 0.1);
-
-  overflow: hidden;
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  z-index: 999;
+    position: absolute;
+    top: 72px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-12px);
+    width: 88%;
+    max-width: 340px;
+    background: rgba(19, 17, 24, 0.97);
+    backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all .3s cubic-bezier(.4, 0, .2, 1);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 999;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .5), 0 0 30px rgba(155, 93, 229, .06);
 }
 
-/* Scrolled adjustments */
-.navbar.scrolled~.mobile-menu,
-.mobile-menu.scrolled-menu {
-  top: 70px;
-}
-
-/* OPEN STATE */
 .mobile-menu.open {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transform: translateX(-50%) translateY(0);
-}
-
-/* Mobile Links with Icons */
-.mobile-link {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 18px 20px;
-  color: #ffffff;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 1.05rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-  transition: all 0.3s ease;
-  position: relative;
-  overflow: hidden;
-
-  /* Stagger animation */
-  opacity: 0;
-  transform: translateX(-20px);
-}
-
-/* Stagger animation when menu opens */
-.mobile-menu.open .mobile-link {
-  animation: slideInLink 0.4s ease forwards;
-}
-
-@keyframes slideInLink {
-  to {
     opacity: 1;
-    transform: translateX(0);
-  }
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+}
+
+.mobile-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 20px;
+    color: #a09cb2;
+    text-decoration: none;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 500;
+    font-size: .95rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    transition: all .2s ease;
+    opacity: 0;
+    transform: translateY(-8px);
+}
+
+.mobile-menu.open .mobile-link {
+    animation: mlink .3s ease forwards;
+}
+
+@keyframes mlink {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .mobile-link:last-child {
-  border-bottom: none;
+    border-bottom: none;
 }
 
-/* Hover effect with glow */
 .mobile-link:hover {
-  background: rgba(0, 136, 255, 0.15);
-  color: #00d4ff;
-  padding-left: 30px;
-  box-shadow: inset 0 0 20px rgba(0, 200, 255, 0.1);
+    color: var(--coral, #ff6154);
+    background: rgba(255, 97, 84, 0.05);
 }
 
+/* ===== RESPONSIVE ===== */
+@media (max-width:767px) {
+    .navbar {
+        padding: 10px 0;
+    }
 
-
-/* Active link highlight */
-.mobile-link.active {
-  background: rgba(0, 136, 255, 0.2);
-  color: #00d4ff;
-  border-left: 3px solid #00d4ff;
+    .container {
+        padding: 0 18px;
+    }
 }
 
-/* Media Queries */
-/* Mobile-specific fixes */
-@media (max-width: 767px) {
-  .navbar {
-    height: 70px;
-  }
+@media (min-width:768px) {
+    .desktop-menu {
+        display: flex;
+    }
 
-  .navbar.scrolled {
-    height: 70px;
-  }
+    .mobile-toggle {
+        display: none;
+    }
 
-  .container {
-    padding: 0 20px;
-  }
-}
-
-@media (min-width: 768px) {
-  .desktop-menu {
-    display: flex;
-  }
-
-  .mobile-toggle {
-    display: none;
-  }
-
-  .mobile-menu {
-    display: none;
-  }
+    .mobile-menu {
+        display: none;
+    }
 }
